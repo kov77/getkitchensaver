@@ -61,6 +61,8 @@ export const facts = {
   },
 } as const satisfies Record<string, Fact>
 
+export const asOfPrefix = 'as of'
+
 export type FactKey = keyof typeof facts
 
 export const unconfirmedFacts = (): Array<FactKey> =>
