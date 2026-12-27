@@ -16,8 +16,14 @@ const year = new Date().getFullYear()
       <p class="site-footer__tagline">{footer.tagline}</p>
       <p class="site-footer__status">{footer.statusNote}</p>
     </div>
-    {footer.columns.map((column) => (
-      <nav class="site-footer__column" aria-label={column.title}>
+    {footer.columns.map((column, index) => (
+      <nav
+        class:list={[
+          'site-footer__column',
+          `site-footer__column--${index + 1}`,
+        ]}
+        aria-label={column.title}
+      >
         <h2>{column.title}</h2>
         <ul>
           {column.links.map((link) => (
@@ -28,7 +34,7 @@ const year = new Date().getFullYear()
         </ul>
       </nav>
     ))}
-    <div class="site-footer__column">
+    <div class="site-footer__column site-footer__column--contact">
       <h2>{footer.contactTitle}</h2>
       <a class="site-footer__mail" href={`mailto:${site.contactEmail}`}>
         <Icon name="mail" size={18} />
@@ -146,12 +152,48 @@ const year = new Date().getFullYear()
 
   @media (min-width: 48rem) {
     .site-footer__inner {
-      grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+      grid-template-areas:
+        'brand contact contact'
+        'first second third';
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .site-footer__brand {
+      grid-area: brand;
+    }
+
+    .site-footer__column--1 {
+      grid-area: first;
+    }
+
+    .site-footer__column--2 {
+      grid-area: second;
+    }
+
+    .site-footer__column--3 {
+      grid-area: third;
+    }
+
+    .site-footer__column--contact {
+      grid-area: contact;
+    }
+
+    .site-footer__mail {
+      white-space: nowrap;
     }
 
     .site-footer__legal {
       grid-template-columns: 1fr auto;
       align-items: end;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .site-footer__inner {
+      grid-template-areas: 'brand first second third contact';
+      grid-template-columns: minmax(0, 1.2fr) repeat(4, auto);
+      justify-content: space-between;
+      column-gap: var(--space-6);
     }
   }
 </style>

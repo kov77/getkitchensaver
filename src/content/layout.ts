@@ -1,3 +1,5 @@
+import { guidePath, guides, guideSlugs } from './guides'
+
 export const header = {
   cta: 'Join the waitlist',
   menuOpen: 'Open menu',
@@ -16,6 +18,13 @@ export const footer = {
         { label: 'Progress', href: '/progress' },
         { label: 'FAQ', href: '/#faq' },
       ],
+    },
+    {
+      title: 'Guides',
+      links: guideSlugs.map((slug) => ({
+        label: guides[slug].card.footerLabel,
+        href: guidePath(slug),
+      })),
     },
     {
       title: 'Company',
