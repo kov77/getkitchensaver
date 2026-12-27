@@ -20,6 +20,7 @@ Dates are when the decision was made. Versions are exact and checked against the
 | ------------------------------- | --------------- | ----------------------------------------------------------------------------------------- |
 | astro                           | 7.5.3           | Static site generator, image pipeline, built-in Fonts API.                                |
 | sharp                           | 0.35.6          | Image processing for `<Picture>`, OG images and apple-touch-icon.                         |
+| fontkit                         | 3.1.1           | Reads the site's woff2 fonts at build so OG headlines are drawn as vector paths.          |
 | @astrojs/sitemap                | 3.7.8           | Generated `sitemap-index.xml`.                                                            |
 | @fontsource-variable/fraunces   | 6.0.1           | OFL heading font, SOFT axis close to the reference. Only the latin file is used.          |
 | @fontsource-variable/inter      | 6.0.1           | OFL body font. Only the latin file is used.                                               |
@@ -39,7 +40,15 @@ The Fonts API `local` provider loads one latin woff2 per family from the Fontsou
 
 ## OG images
 
-Rendered at build with sharp: brand background, olive sprig and a real screenshot in a phone frame. sharp cannot load woff2 for text, so the images have no headline yet. Typography is planned for stage 7.
+Rendered at build with sharp: the page headline in Fraunces, the brand name, the project status and a real screenshot in a phone frame. sharp cannot load woff2 and system fonts differ between machines, so fontkit reads the same woff2 files the site serves and turns the text into SVG paths. The images look the same on every build machine. Headlines come from `src/content/`.
+
+## SEO check
+
+Every build (development, preview and production) runs `src/integrations/seo-audit.ts` over the built HTML and fails on: not exactly one `<h1>`, skipped heading levels, missing `lang`, title over 60 or description over 155 characters, duplicate titles or descriptions, a canonical that is not `https://getkitchensaver.com` plus the path, missing Open Graph or Twitter tags, an OG image that is not a built 1200×630 file, JSON-LD that does not parse or a SoftwareApplication with `offers`, `aggregateRating` or `review`, `<img>` without `alt`, broken internal links or `#ids`, and a sitemap that lists unlisted pages or misses a public one.
+
+## Content Security Policy
+
+Astro's built-in CSP (`security.csp`) adds a `<meta>` policy with a hash for every script on each page, so no `'unsafe-inline'` for scripts. The two scripts that must run before the page renders live in `src/config/inline-scripts.ts` and their hashes are added in `src/config/content-security.ts`. Allowed outside origins: Umami Cloud (`cloud.umami.is` for the script, `gateway.umami.is` for events, plus the origin of `PUBLIC_UMAMI_SCRIPT_URL` if set) and Loops (`app.loops.so`). Styles allow `'unsafe-inline'` because a few elements use inline custom properties. If Umami or Loops change their addresses, events or signups stop until the policy is updated: the launch checklist includes a live check.
 
 ## Services
 
@@ -52,3 +61,7 @@ Rendered at build with sharp: brand background, olive sprig and a real screensho
 ## Release check additions
 
 Production builds also fail without `PUBLIC_LOOPS_FORM_ID` and `PUBLIC_UMAMI_WEBSITE_ID`, so the live site never ships without a working waitlist or analytics. Privacy and Terms pages block production until the lawyer's text replaces the placeholder, because the waitlist consent links to the Privacy Policy.
+
+## Waitlist form without JavaScript
+
+The form uses `method="post"`, so a visitor without JavaScript never puts an email in the page address. The JavaScript adapter sends the signup.
