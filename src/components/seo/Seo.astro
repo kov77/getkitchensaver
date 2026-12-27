@@ -1,0 +1,72 @@
+---
+import { site } from '~/config/site'
+import {
+  absoluteUrl,
+  breadcrumbNode,
+  buildGraph,
+  type Breadcrumb,
+} from '~/lib/seo/structured-data'
+
+export type SeoProps = {
+  title: string
+  description: string
+  path: string
+  ogImage?: string
+  ogImageAlt?: string
+  breadcrumbs?: Array<Breadcrumb>
+  structuredData?: Array<Record<string, unknown>>
+  indexable?: boolean
+}
+
+type Props = SeoProps
+
+const {
+  title,
+  description,
+  path,
+  ogImage = '/og/home.png',
+  ogImageAlt = 'KitchenSaver plan screen, December 2026 development build',
+  breadcrumbs,
+  structuredData = [],
+  indexable = true,
+} = Astro.props
+
+const isProduction = import.meta.env.SITE_ENV === 'production'
+const robots =
+  isProduction && indexable
+    ? 'index, follow, max-image-preview:large'
+    : 'noindex, nofollow'
+const canonical = absoluteUrl(path)
+const ogImageUrl = absoluteUrl(ogImage)
+const graphNodes = breadcrumbs
+  ? [...structuredData, breadcrumbNode(breadcrumbs)]
+  : structuredData
+const graph = buildGraph(graphNodes)
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={robots} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content={ogImageAlt} />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<script is:inline type="application/ld+json" set:html={graph} />
