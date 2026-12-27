@@ -1,0 +1,34 @@
+---
+import { site } from '~/config/site'
+
+const defaultScriptUrl = 'https://cloud.umami.is/script.js'
+const websiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID
+const scriptUrl = import.meta.env.PUBLIC_UMAMI_SCRIPT_URL || defaultScriptUrl
+const enabled = import.meta.env.SITE_ENV === 'production' && Boolean(websiteId)
+---
+
+<script is:inline>
+  ;(() => {
+    const choice = new URLSearchParams(window.location.search).get('analytics')
+    try {
+      if (choice === 'off') window.localStorage.setItem('umami.disabled', '1')
+      if (choice === 'on') window.localStorage.removeItem('umami.disabled')
+    } catch {
+      return
+    }
+  })()
+</script>
+{enabled && (
+  <script
+    is:inline
+    defer
+    src={scriptUrl}
+    data-website-id={websiteId}
+    data-domains={site.domain}
+  />
+)}
+<script>
+  import { startAnalytics } from '~/lib/analytics/listeners'
+
+  startAnalytics()
+</script>
