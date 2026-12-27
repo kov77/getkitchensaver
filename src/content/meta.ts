@@ -13,7 +13,7 @@ export const pageMeta = {
     path: '/progress',
     ogImage: '/og/progress.png',
     ogImageAlt:
-      'KitchenSaver Cook Mode step screen, December 2026 development build',
+      'Built in the open. KitchenSaver Cook Mode step screen, December 2026 development build',
   },
   about: {
     title: 'About KitchenSaver · One kitchen, everyone’s taste',
@@ -21,7 +21,8 @@ export const pageMeta = {
       'Why we are building KitchenSaver, a meal planner for households with different goals and allergies, and the principles behind it.',
     path: '/about',
     ogImage: '/og/about.png',
-    ogImageAlt: 'KitchenSaver people screen, December 2026 development build',
+    ogImageAlt:
+      'Why we are building KitchenSaver. People screen, December 2026 development build',
   },
   privacy: {
     title: 'Privacy Policy · KitchenSaver',
