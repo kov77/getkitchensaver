@@ -47,4 +47,8 @@ Rendered at build with sharp: brand background, olive sprig and a real screensho
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
 | Umami Cloud (Hobby, free)                   | Cookieless visits, sources, UTM, events with properties, goals, funnels. Plausible Starter has no custom properties or funnels. | Waiting for website ID        |
 | Google Search Console, Bing Webmaster Tools | Search queries and indexing. Domain verified through DNS.                                                                       | After DNS moves to Cloudflare |
-| Loops (form endpoint)                       | Waitlist storage, double opt-in, launch emails. No API key in the browser.                                                      | Waiting for form ID           |
+| Loops (form endpoint)                       | Waitlist storage, double opt-in, launch emails. No API key in the browser. Setup in `docs/WAITLIST.md`.                         | Waiting for form ID           |
+
+## Release check additions
+
+Production builds also fail without `PUBLIC_LOOPS_FORM_ID` and `PUBLIC_UMAMI_WEBSITE_ID`, so the live site never ships without a working waitlist or analytics. Privacy and Terms pages block production until the lawyer's text replaces the placeholder, because the waitlist consent links to the Privacy Policy.
