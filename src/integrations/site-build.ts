@@ -32,7 +32,7 @@ export const siteBuild = (): AstroIntegration => {
           buildHeadersFile(environment),
           'utf8',
         )
-        const blockers = await findReleaseBlockers(outputDirectory)
+        const blockers = await findReleaseBlockers(outputDirectory, process.env)
         if (blockers.length === 0) {
           logger.info('release check: no blockers')
           return

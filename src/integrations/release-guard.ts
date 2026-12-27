@@ -5,6 +5,11 @@ import { unconfirmedFacts } from '../content/facts'
 
 const blockerPattern = /data-release-blocker="([^"]+)"/g
 
+const requiredVariables = [
+  { name: 'PUBLIC_LOOPS_FORM_ID', purpose: 'waitlist form' },
+  { name: 'PUBLIC_UMAMI_WEBSITE_ID', purpose: 'analytics' },
+] as const
+
 const collectHtmlFiles = async (directory: string): Promise<Array<string>> => {
   const entries = await readdir(directory, { withFileTypes: true })
   const nested = await Promise.all(
@@ -19,8 +24,14 @@ const collectHtmlFiles = async (directory: string): Promise<Array<string>> => {
 
 export const findReleaseBlockers = async (
   outputDirectory: string,
+  variables: Record<string, string | undefined>,
 ): Promise<Array<string>> => {
   const blockers = new Set<string>()
+  for (const variable of requiredVariables) {
+    if (!variables[variable.name]?.trim()) {
+      blockers.add(`missing ${variable.name} (${variable.purpose})`)
+    }
+  }
   for (const key of unconfirmedFacts()) {
     blockers.add(`unconfirmed fact: ${key} (src/content/facts.ts)`)
   }
