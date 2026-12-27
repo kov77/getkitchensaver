@@ -1,5 +1,6 @@
 import type { FirstTouch } from '../attribution'
 import type { Platform, WaitlistErrorReason } from '../analytics/events'
+import { createLoopsAdapter } from './loops'
 
 export type WaitlistSignup = {
   email: string
@@ -18,4 +19,7 @@ const unconfiguredAdapter: WaitlistAdapter = {
   submit: async () => ({ ok: false, reason: 'unconfigured' }),
 }
 
-export const resolveWaitlistAdapter = (): WaitlistAdapter => unconfiguredAdapter
+export const resolveWaitlistAdapter = (): WaitlistAdapter => {
+  const formId = import.meta.env.PUBLIC_LOOPS_FORM_ID?.trim()
+  return formId ? createLoopsAdapter(formId) : unconfiguredAdapter
+}
