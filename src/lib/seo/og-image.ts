@@ -50,21 +50,42 @@ const statusStyle: TextStyle = {
 
 export type OgHeadline = string | ReadonlyArray<string>
 
-const panelSvg = (headline: OgHeadline) => {
-  const headlineBlock =
+const headlineSizes = [64, 56, 50] as const
+const smallestHeadlineSize = 50
+const maxHeadlineLines = 4
+const headlineAreaTop = 128
+
+const layoutHeadlineAt = (headline: OgHeadline, size: number) => {
+  const style = { ...headlineStyle, size }
+  const block =
     typeof headline === 'string'
-      ? wrapText(headline, headlineStyle, textWidth)
-      : fixedLines(headline, headlineStyle)
+      ? wrapText(headline, style, textWidth)
+      : fixedLines(headline, style)
+  return { style, block }
+}
+
+const layoutHeadline = (headline: OgHeadline) =>
+  headlineSizes
+    .map((size) => layoutHeadlineAt(headline, size))
+    .find((layout) => layout.block.lines.length <= maxHeadlineLines) ??
+  layoutHeadlineAt(headline, smallestHeadlineSize)
+
+const panelSvg = (headline: OgHeadline) => {
+  const { style: fittedStyle, block: headlineBlock } = layoutHeadline(headline)
   const statusBlock = fixedLines(site.status.split(' · '), statusStyle)
   const statusTop = height - 72 - statusBlock.height
-  const headlineTop = Math.round((height - headlineBlock.height) / 2 - 6)
+  const headlineAreaBottom = statusTop - 24
+  const headlineTop = Math.round(
+    headlineAreaTop +
+      (headlineAreaBottom - headlineAreaTop - headlineBlock.height) / 2,
+  )
   return `
   <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
     <rect width="${width}" height="${height}" fill="#FAF1E8"/>
     <path d="M0 0H720C640 160 640 470 700 630H0Z" fill="#4A491C"/>
     <g transform="translate(${textLeft - 4} 52) scale(0.78)" fill="${panelText}">${sprigPaths}</g>
     ${textToSvg(fixedLines([site.name], wordmarkStyle), wordmarkStyle, textLeft + 54, 66)}
-    ${textToSvg(headlineBlock, headlineStyle, textLeft, headlineTop)}
+    ${textToSvg(headlineBlock, fittedStyle, textLeft, headlineTop)}
     ${textToSvg(statusBlock, statusStyle, textLeft, statusTop)}
   </svg>`
 }
