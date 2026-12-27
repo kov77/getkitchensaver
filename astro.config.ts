@@ -46,10 +46,10 @@ export default defineConfig({
     },
   ],
   integrations: [
-    siteBuild(),
     sitemap({
       filter: (page) =>
         !unlistedPaths.some((path) => page.replace(/\/$/, '').endsWith(path)),
     }),
+    siteBuild(),
   ],
 })

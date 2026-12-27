@@ -1,7 +1,7 @@
-import { readdir, readFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { readFile } from 'node:fs/promises'
 import { founderTextMarker } from '../config/release'
 import { unconfirmedFacts } from '../content/facts'
+import { collectHtmlFiles } from './html-files'
 
 const blockerPattern = /data-release-blocker="([^"]+)"/g
 
@@ -9,18 +9,6 @@ const requiredVariables = [
   { name: 'PUBLIC_LOOPS_FORM_ID', purpose: 'waitlist form' },
   { name: 'PUBLIC_UMAMI_WEBSITE_ID', purpose: 'analytics' },
 ] as const
-
-const collectHtmlFiles = async (directory: string): Promise<Array<string>> => {
-  const entries = await readdir(directory, { withFileTypes: true })
-  const nested = await Promise.all(
-    entries.map(async (entry) => {
-      const path = join(directory, entry.name)
-      if (entry.isDirectory()) return collectHtmlFiles(path)
-      return entry.name.endsWith('.html') ? [path] : []
-    }),
-  )
-  return nested.flat()
-}
 
 export const findReleaseBlockers = async (
   outputDirectory: string,

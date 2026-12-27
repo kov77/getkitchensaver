@@ -7,6 +7,7 @@ import {
 } from '../config/environment'
 import { buildHeadersFile } from './deploy-headers'
 import { findReleaseBlockers } from './release-guard'
+import { auditSeo } from './seo-audit'
 
 export const siteBuild = (): AstroIntegration => {
   let environment: SiteEnvironment = 'development'
@@ -32,6 +33,16 @@ export const siteBuild = (): AstroIntegration => {
           buildHeadersFile(environment),
           'utf8',
         )
+        const seoProblems = await auditSeo(outputDirectory)
+        if (seoProblems.length > 0) {
+          const seoReport = seoProblems
+            .map((problem) => `  - ${problem}`)
+            .join('\n')
+          throw new Error(
+            `SEO check failed with ${seoProblems.length} problem(s):\n${seoReport}`,
+          )
+        }
+        logger.info('seo check: all pages pass')
         const blockers = await findReleaseBlockers(outputDirectory, process.env)
         if (blockers.length === 0) {
           logger.info('release check: no blockers')
