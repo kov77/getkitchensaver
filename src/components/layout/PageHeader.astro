@@ -30,6 +30,7 @@ const trail: Array<Breadcrumb> = [{ name: 'Home', path: '/' }, ...breadcrumbs]
     {eyebrow && <p class="page-header__eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>
     {lead && <p class="page-header__lead">{lead}</p>}
+    <slot />
   </div>
 </header>
 

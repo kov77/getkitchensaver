@@ -1,6 +1,18 @@
 ---
 import SectionHeading from '~/components/ui/SectionHeading.astro'
-import { faq } from '~/content/faq'
+import { faq, type FaqEntry } from '~/content/faq'
+
+type Props = {
+  eyebrow?: string
+  title?: string
+  entries?: ReadonlyArray<FaqEntry>
+}
+
+const {
+  eyebrow = faq.eyebrow,
+  title = faq.title,
+  entries = faq.entries,
+} = Astro.props
 ---
 
 <section
@@ -9,9 +21,9 @@ import { faq } from '~/content/faq'
   aria-labelledby="faq-title"
 >
   <div class="faq__inner container">
-    <SectionHeading id="faq-title" eyebrow={faq.eyebrow} title={faq.title} />
+    <SectionHeading id="faq-title" eyebrow={eyebrow} title={title} />
     <div class="faq__list" data-faq>
-      {faq.entries.map((entry) => (
+      {entries.map((entry) => (
         <details class="faq__item" data-faq-id={entry.id}>
           <summary>
             <h3>{entry.question}</h3>

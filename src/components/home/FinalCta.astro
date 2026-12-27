@@ -2,6 +2,13 @@
 import OliveSprig from '~/components/ui/OliveSprig.astro'
 import WaitlistForm from '~/components/waitlist/WaitlistForm.astro'
 import { finalCta } from '~/content/home'
+
+type Props = {
+  title?: string
+  body?: string
+}
+
+const { title = finalCta.title, body = finalCta.body } = Astro.props
 ---
 
 <section class="final section" id="waitlist" aria-labelledby="waitlist-title">
@@ -9,8 +16,8 @@ import { finalCta } from '~/content/home'
     <div class="final__panel" data-reveal>
       <OliveSprig class="final__sprig final__sprig--left" olive={false} />
       <OliveSprig class="final__sprig final__sprig--right" />
-      <h2 id="waitlist-title">{finalCta.title}</h2>
-      <p class="final__body">{finalCta.body}</p>
+      <h2 id="waitlist-title">{title}</h2>
+      <p class="final__body">{body}</p>
       <WaitlistForm />
     </div>
   </div>
