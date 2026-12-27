@@ -46,7 +46,7 @@ Builds of `main` fail while step 1 is open. That is intended: nothing unfinished
 
 ## 6. Waitlist (founder)
 
-`docs/WAITLIST.md`. Add the Loops sending domain records in Cloudflare DNS now that the zone is there.
+`docs/WAITLIST.md`. The sending domain is `mail.getkitchensaver.com`. Its 7 records (MX, SPF and verification on `envelope.mail` / `_loops-verification.mail`, DMARC on `_dmarc.mail`, three DKIM CNAMEs on `*._domainkey.mail`) are in Cloudflare DNS since Dec 27, 2026. The DKIM CNAMEs must stay "DNS only".
 
 ## 7. Analytics and search (founder)
 
