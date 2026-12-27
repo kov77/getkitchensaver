@@ -1,8 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { founderTextMarker } from '../config/release'
 import { unconfirmedFacts } from '../content/facts'
-
-export const founderTextMarker = 'FOUNDER_TEXT_REQUIRED'
 
 const blockerPattern = /data-release-blocker="([^"]+)"/g
 

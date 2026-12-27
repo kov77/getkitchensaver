@@ -18,3 +18,5 @@ export const navigation = [
   { label: 'Progress', href: '/progress' },
   { label: 'FAQ', href: '/#faq' },
 ] as const
+
+export const unlistedPaths = ['/404', '/privacy', '/terms'] as const

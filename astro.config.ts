@@ -1,6 +1,6 @@
 import { defineConfig, fontProviders } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
-import { site } from './src/config/site'
+import { site, unlistedPaths } from './src/config/site'
 import { siteBuild } from './src/integrations/site-build'
 
 export default defineConfig({
@@ -48,7 +48,8 @@ export default defineConfig({
   integrations: [
     siteBuild(),
     sitemap({
-      filter: (page) => !page.endsWith('/404'),
+      filter: (page) =>
+        !unlistedPaths.some((path) => page.replace(/\/$/, '').endsWith(path)),
     }),
   ],
 })
