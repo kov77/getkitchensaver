@@ -1,0 +1,99 @@
+---
+import type { Breadcrumb } from '~/lib/seo/structured-data'
+
+type Props = {
+  title: string
+  eyebrow?: string
+  lead?: string
+  breadcrumbs: Array<Breadcrumb>
+}
+
+const { title, eyebrow, lead, breadcrumbs } = Astro.props
+const trail: Array<Breadcrumb> = [{ name: 'Home', path: '/' }, ...breadcrumbs]
+---
+
+<header class="page-header">
+  <div class="container">
+    <nav class="page-header__crumbs" aria-label="Breadcrumb">
+      <ol>
+        {trail.map((crumb, index) => (
+          <li>
+            {index === trail.length - 1 ? (
+              <span aria-current="page">{crumb.name}</span>
+            ) : (
+              <a href={crumb.path}>{crumb.name}</a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+    {eyebrow && <p class="page-header__eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="page-header__lead">{lead}</p>}
+  </div>
+</header>
+
+<style>
+  .page-header {
+    padding-block: var(--space-7) var(--space-8);
+    background:
+      radial-gradient(
+        60rem 24rem at 85% 0%,
+        rgb(229 220 191 / 70%),
+        transparent 70%
+      ),
+      var(--surface-page);
+  }
+
+  .page-header .container {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .page-header__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    list-style: none;
+  }
+
+  .page-header__crumbs li + li::before {
+    content: '/';
+    margin-right: var(--space-2);
+    color: var(--color-olive-300);
+  }
+
+  .page-header__crumbs a {
+    color: var(--text-muted);
+  }
+
+  .page-header__crumbs [aria-current='page'] {
+    color: var(--text-heading);
+    font-weight: 600;
+  }
+
+  .page-header__eyebrow {
+    margin-top: var(--space-4);
+    color: var(--color-olive-700);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .page-header h1 {
+    max-width: 18ch;
+    font-size: var(--text-display);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.025em;
+  }
+
+  .page-header__lead {
+    max-width: 40rem;
+    font-size: var(--text-lg);
+  }
+</style>

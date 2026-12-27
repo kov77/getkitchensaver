@@ -130,3 +130,24 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.section--raised {
+  background: var(--surface-raised);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out);
+  }
+
+  .js [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}

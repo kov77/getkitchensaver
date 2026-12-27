@@ -1,0 +1,54 @@
+---
+import OliveSprig from '~/components/ui/OliveSprig.astro'
+import { site } from '~/config/site'
+
+type Props = {
+  tone?: 'default' | 'inverse'
+}
+
+const { tone = 'default' } = Astro.props
+---
+
+<a
+  class:list={['logo', `logo--${tone}`]}
+  href="/"
+  aria-label={`${site.name} home`}
+>
+  <OliveSprig class="logo__sprig" />
+  <span class="logo__word" aria-hidden="true">
+    {site.name}
+  </span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text-heading);
+    text-decoration: none;
+  }
+
+  .logo :global(.logo__sprig) {
+    width: 1.9rem;
+    height: auto;
+    color: var(--color-olive-700);
+  }
+
+  .logo__word {
+    font-family: var(--font-heading);
+    font-variation-settings: var(--font-soft);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .logo--inverse {
+    color: var(--color-cream-100);
+  }
+
+  .logo--inverse :global(.logo__sprig) {
+    color: var(--color-cream-200);
+  }
+</style>
