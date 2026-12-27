@@ -1,0 +1,96 @@
+---
+import PageHeader from '~/components/layout/PageHeader.astro'
+import Roadmap from '~/components/progress/Roadmap.astro'
+import StageBar from '~/components/progress/StageBar.astro'
+import Timeline from '~/components/progress/Timeline.astro'
+import PillButton from '~/components/ui/PillButton.astro'
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { waitlistHref } from '~/content/layout'
+import { pageMeta } from '~/content/meta'
+import { progressPage } from '~/content/progress'
+
+const breadcrumbs = [{ name: progressPage.breadcrumb, path: '/progress' }]
+---
+
+<BaseLayout {...pageMeta.progress} breadcrumbs={breadcrumbs}>
+  <PageHeader
+    title={progressPage.title}
+    eyebrow={progressPage.eyebrow}
+    lead={progressPage.lead}
+    breadcrumbs={breadcrumbs}
+  />
+  <div class="progress container">
+    <StageBar />
+    <Roadmap />
+    <Timeline />
+    <aside
+      class="progress__cta"
+      aria-labelledby="progress-cta-title"
+      data-reveal
+    >
+      <h2 id="progress-cta-title">{progressPage.ctaTitle}</h2>
+      <p>{progressPage.ctaBody}</p>
+      <PillButton
+        href={waitlistHref}
+        variant="cream"
+        size="lg"
+        ctaLocation="progress"
+      >
+        {progressPage.cta}
+      </PillButton>
+    </aside>
+  </div>
+</BaseLayout>
+
+<script>
+  import { track } from '~/lib/analytics'
+
+  track('progress_view', {})
+</script>
+
+<style>
+  .progress {
+    display: grid;
+    gap: var(--space-8);
+    padding-bottom: var(--space-4);
+  }
+
+  .progress__cta {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--surface-brand);
+    color: var(--color-cream-200);
+  }
+
+  .progress__cta h2 {
+    color: var(--color-cream-100);
+    font-size: var(--text-2xl);
+  }
+
+  .progress__cta p {
+    max-width: 32rem;
+    margin-bottom: var(--space-2);
+  }
+
+  @media (min-width: 60rem) {
+    .progress__cta {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      column-gap: var(--space-7);
+      padding: var(--space-7);
+    }
+
+    .progress__cta h2,
+    .progress__cta p {
+      grid-column: 1;
+    }
+
+    .progress__cta :global(.pill) {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+</style>

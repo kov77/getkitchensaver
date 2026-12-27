@@ -1,0 +1,132 @@
+---
+import StatusBadge from '~/components/ui/StatusBadge.astro'
+import { nextUp, progressPage, type Horizon } from '~/content/progress'
+
+const horizons: Array<Horizon> = ['now', 'next', 'later']
+const columns = horizons.map((horizon) => ({
+  horizon,
+  ...progressPage.horizons[horizon],
+  items: nextUp.filter((item) => item.horizon === horizon),
+}))
+---
+
+<div class="roadmap">
+  {columns.map((column) => (
+    <section
+      class:list={['roadmap__column', `roadmap__column--${column.horizon}`]}
+      aria-labelledby={`roadmap-${column.horizon}`}
+      data-reveal
+    >
+      <header>
+        <h2 id={`roadmap-${column.horizon}`}>{column.title}</h2>
+        <p>{column.lead}</p>
+      </header>
+      <ul>
+        {column.items.map((item) => (
+          <li>
+            <div class="roadmap__item-head">
+              <h3>{item.title}</h3>
+              <StatusBadge
+                status={item.status === 'in_progress' ? 'in_progress' : 'next'}
+              />
+            </div>
+            <p>{item.body}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .roadmap {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .roadmap__column {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    padding: var(--space-5);
+    border: 1px solid var(--color-cream-300);
+    border-radius: var(--radius-lg);
+    background: var(--surface-raised);
+  }
+
+  .roadmap__column--now {
+    border-color: transparent;
+    background: var(--surface-brand);
+    color: var(--color-cream-200);
+  }
+
+  .roadmap__column--now h2,
+  .roadmap__column--now h3 {
+    color: var(--color-cream-100);
+  }
+
+  .roadmap__column header {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .roadmap__column h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .roadmap__column header p {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .roadmap__column--now header p {
+    color: var(--color-olive-300);
+  }
+
+  .roadmap__column ul {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .roadmap__column li {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+  }
+
+  .roadmap__column--now li {
+    background: rgb(248 236 214 / 8%);
+    box-shadow: inset 0 0 0 1px rgb(248 236 214 / 14%);
+  }
+
+  .roadmap__item-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .roadmap__column h3 {
+    font-family: var(--font-text);
+    font-variation-settings: normal;
+    font-size: var(--text-base);
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .roadmap__column li p {
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 60rem) {
+    .roadmap {
+      grid-template-columns: 1fr 1.2fr 1.2fr;
+      align-items: start;
+    }
+  }
+</style>

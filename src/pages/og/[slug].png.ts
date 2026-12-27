@@ -3,6 +3,8 @@ import { renderOgImage } from '~/lib/seo/og-image'
 
 const ogScreens = {
   home: '01-plan-week.png',
+  progress: '06-cook-step.png',
+  about: 'extra/16-people.png',
 } as const
 
 type OgSlug = keyof typeof ogScreens
