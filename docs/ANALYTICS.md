@@ -21,15 +21,15 @@ No email or other personal data is ever sent to analytics.
 
 ## Events
 
-| Event             | When                                | Properties                                                                       |
-| ----------------- | ----------------------------------- | -------------------------------------------------------------------------------- |
-| `waitlist_submit` | Waitlist form accepted              | `platform` (iphone, android, not_specified), `source`                            |
-| `waitlist_error`  | Form failed                         | `reason` (network, rejected, rate_limited, unconfigured)                         |
-| `cta_click`       | Any "Join the waitlist" button      | `location` (header, mobile_menu, hero, how_it_works, final, progress, not_found) |
-| `scroll_depth`    | Home page scrolled to 50 % and 90 % | `depth`                                                                          |
-| `progress_view`   | `/progress` opened                  | none                                                                             |
-| `faq_open`        | A FAQ answer opened                 | `question`                                                                       |
-| `outbound_click`  | Link to another site                | `url` (without query)                                                            |
+| Event             | When                                | Properties                                                                              |
+| ----------------- | ----------------------------------- | --------------------------------------------------------------------------------------- |
+| `waitlist_submit` | Waitlist form accepted              | `platform` (iphone, android, not_specified), `source`                                   |
+| `waitlist_error`  | Form failed                         | `reason` (network, rejected, rate_limited, unconfigured)                                |
+| `cta_click`       | Any "Join the waitlist" button      | `location` (header, mobile_menu, hero, how_it_works, final, progress, about, not_found) |
+| `scroll_depth`    | Home page scrolled to 50 % and 90 % | `depth`                                                                                 |
+| `progress_view`   | `/progress` opened                  | none                                                                                    |
+| `faq_open`        | A FAQ answer opened                 | `question`                                                                              |
+| `outbound_click`  | Link to another site                | `url` (without query)                                                                   |
 
 ## Links with UTM
 

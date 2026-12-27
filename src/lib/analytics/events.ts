@@ -5,6 +5,7 @@ export const ctaLocations = [
   'how_it_works',
   'final',
   'progress',
+  'about',
   'not_found',
 ] as const
 
