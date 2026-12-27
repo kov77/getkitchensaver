@@ -1,0 +1,39 @@
+{
+  "name": "getkitchensaver",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=24.21.0 <25"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "astro check",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm build"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/fraunces": "6.0.1",
+    "@fontsource-variable/inter": "6.0.1",
+    "astro": "7.5.3",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "wrangler": "4.177.0"
+  }
+}

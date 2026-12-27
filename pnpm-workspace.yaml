@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+  workerd: true
+minimumReleaseAgeExclude:
+  - '@fontsource-variable/fraunces@6.0.1'
+  - '@fontsource-variable/inter@6.0.1'
