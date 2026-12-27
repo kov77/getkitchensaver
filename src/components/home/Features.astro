@@ -1,0 +1,234 @@
+---
+import Icon from '~/components/ui/Icon.astro'
+import PhoneFrame from '~/components/ui/PhoneFrame.astro'
+import SectionHeading from '~/components/ui/SectionHeading.astro'
+import StatusBadge from '~/components/ui/StatusBadge.astro'
+import { features, type Feature } from '~/content/home'
+
+const items: ReadonlyArray<Feature> = features.items
+---
+
+<section
+  class="features section"
+  id="features"
+  aria-labelledby="features-title"
+>
+  <div class="container">
+    <SectionHeading
+      id="features-title"
+      eyebrow={features.eyebrow}
+      title={features.title}
+      rules
+    />
+    <div class="features__list">
+      {items.map((feature, index) => (
+        <article
+          class:list={[
+            'feature',
+            { 'feature--reverse': index % 2 === 1 },
+            { 'feature--upcoming': feature.status !== 'built' },
+          ]}
+          id={feature.id}
+          aria-labelledby={`${feature.id}-title`}
+        >
+          <div class="feature__text" data-reveal>
+            <div class="feature__meta">
+              <p class="feature__eyebrow">{feature.eyebrow}</p>
+              {feature.status !== 'built' && (
+                <StatusBadge status={feature.status} />
+              )}
+            </div>
+            <h3 id={`${feature.id}-title`}>{feature.title}</h3>
+            <p class="feature__body">{feature.body}</p>
+          </div>
+          <div class="feature__visual" data-reveal>
+            {feature.screens.length > 0 ? (
+              <div
+                class:list={[
+                  'feature__phones',
+                  { 'feature__phones--pair': feature.screens.length > 1 },
+                ]}
+              >
+                {feature.screens.map((screen, screenIndex) => (
+                  <PhoneFrame
+                    class:list={[
+                      'feature__phone',
+                      `feature__phone--${screenIndex}`,
+                    ]}
+                    screen={screen}
+                    sizes="(min-width: 60rem) 240px, 190px"
+                  />
+                ))}
+              </div>
+            ) : (
+              <div class="feature__upcoming">
+                <p class="feature__upcoming-title">{feature.upcoming?.title}</p>
+                <ul>
+                  {feature.upcoming?.options.map((option) => (
+                    <li>
+                      <Icon name="check" size={18} />
+                      {option}
+                    </li>
+                  ))}
+                </ul>
+                <p class="feature__upcoming-note">{feature.upcoming?.note}</p>
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .features__list {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .feature {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .feature__text {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 30rem;
+  }
+
+  .feature__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .feature__eyebrow {
+    color: var(--color-olive-700);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .feature h3 {
+    font-size: var(--text-2xl);
+    line-height: 1.15;
+  }
+
+  .feature__body {
+    font-size: var(--text-lg);
+  }
+
+  .feature__visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 20rem;
+    padding: var(--space-6) var(--space-4);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(
+        circle at 50% 55%,
+        var(--color-cream-200) 0 42%,
+        transparent 42.5%
+      ),
+      var(--color-cream-300);
+    overflow: hidden;
+  }
+
+  .feature__phones {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .feature__phones :global(.feature__phone) {
+    --phone-width: clamp(10rem, 42vw, 14rem);
+  }
+
+  .feature__phones--pair :global(.feature__phone--0) {
+    z-index: 1;
+    transform: rotate(-3deg);
+  }
+
+  .feature__phones--pair :global(.feature__phone--1) {
+    --phone-width: clamp(8.5rem, 36vw, 12rem);
+    margin-top: var(--space-7);
+    margin-left: -2.5rem;
+    transform: rotate(4deg);
+  }
+
+  .feature__upcoming {
+    display: grid;
+    gap: var(--space-4);
+    width: min(100%, 22rem);
+    padding: var(--space-5);
+    border: 1.5px dashed var(--color-olive-500);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+  }
+
+  .feature__upcoming-title {
+    color: var(--text-heading);
+    font-weight: 700;
+  }
+
+  .feature__upcoming ul {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .feature__upcoming li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--color-cream-100);
+    color: var(--text-heading);
+    font-weight: 500;
+  }
+
+  .feature__upcoming li :global(svg) {
+    flex: none;
+    color: var(--color-olive-700);
+  }
+
+  .feature__upcoming-note {
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+  }
+
+  @media (min-width: 60rem) {
+    .feature {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-8);
+    }
+
+    .feature--reverse .feature__text {
+      order: 2;
+    }
+
+    .feature__visual {
+      min-height: 30rem;
+    }
+
+    .features__list {
+      gap: var(--space-9);
+    }
+
+    .feature__phones :global(.feature__phone) {
+      --phone-width: clamp(12rem, 16vw, 15rem);
+    }
+
+    .feature__phones--pair :global(.feature__phone--1) {
+      --phone-width: clamp(10.5rem, 13vw, 13rem);
+    }
+  }
+</style>

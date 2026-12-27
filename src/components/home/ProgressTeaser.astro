@@ -1,0 +1,178 @@
+---
+import Icon from '~/components/ui/Icon.astro'
+import SectionHeading from '~/components/ui/SectionHeading.astro'
+import StatusBadge from '~/components/ui/StatusBadge.astro'
+import { progressTeaser } from '~/content/home'
+import { nextUp, timeline } from '~/content/progress'
+
+const latest = timeline.slice(0, 4)
+const upcoming = nextUp.slice(0, 4)
+---
+
+<section class="teaser section section--raised" aria-labelledby="teaser-title">
+  <div class="container">
+    <SectionHeading
+      id="teaser-title"
+      eyebrow={progressTeaser.eyebrow}
+      title={progressTeaser.title}
+      lead={progressTeaser.lead}
+    />
+    <div class="teaser__layout">
+      <ol class="teaser__timeline" data-reveal>
+        {latest.map((entry) => (
+          <li class="teaser__entry">
+            <div class="teaser__meta">
+              <time datetime={entry.isoDate}>{entry.date}</time>
+              <span class="teaser__tags">
+                {entry.tags.map((tag) => (
+                  <span class="teaser__tag">{tag}</span>
+                ))}
+              </span>
+            </div>
+            <h3>{entry.title}</h3>
+            <p>{entry.points[0]}</p>
+          </li>
+        ))}
+      </ol>
+      <aside
+        class="teaser__next"
+        data-reveal
+        aria-labelledby="teaser-next-title"
+      >
+        <h3 id="teaser-next-title">{progressTeaser.nextTitle}</h3>
+        <ul>
+          {upcoming.map((item) => (
+            <li>
+              <span>{item.title}</span>
+              <StatusBadge
+                status={item.status === 'in_progress' ? 'in_progress' : 'next'}
+              />
+            </li>
+          ))}
+        </ul>
+        <a class="teaser__link" href="/progress">
+          {progressTeaser.cta}
+          <Icon name="arrowRight" size={18} />
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .teaser__layout {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .teaser__timeline {
+    position: relative;
+    display: grid;
+    gap: var(--space-5);
+    padding: 0 0 0 var(--space-6);
+    list-style: none;
+  }
+
+  .teaser__timeline::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.4rem;
+    width: 2px;
+    background: var(--color-cream-300);
+  }
+
+  .teaser__entry {
+    position: relative;
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .teaser__entry::before {
+    content: '';
+    position: absolute;
+    top: 0.35rem;
+    left: calc(var(--space-6) * -1);
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 3px solid var(--surface-raised);
+    border-radius: 50%;
+    background: var(--color-olive-800);
+  }
+
+  .teaser__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .teaser__tags {
+    display: inline-flex;
+    gap: var(--space-1);
+  }
+
+  .teaser__tag {
+    padding: 0.05rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface-muted);
+    color: var(--text-heading);
+    font-size: var(--text-xs);
+  }
+
+  .teaser__entry h3 {
+    font-size: var(--text-xl);
+  }
+
+  .teaser__next {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .teaser__next h3 {
+    font-size: var(--text-xl);
+  }
+
+  .teaser__next ul {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .teaser__next li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-cream-300);
+    color: var(--text-heading);
+    font-weight: 500;
+  }
+
+  .teaser__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-olive-800);
+    font-weight: 700;
+  }
+
+  @media (min-width: 60rem) {
+    .teaser__layout {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+  }
+</style>

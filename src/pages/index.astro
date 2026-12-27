@@ -1,48 +1,37 @@
 ---
+import Comparison from '~/components/home/Comparison.astro'
+import CookMode from '~/components/home/CookMode.astro'
+import EngineSection from '~/components/home/EngineSection.astro'
+import Faq from '~/components/home/Faq.astro'
+import Features from '~/components/home/Features.astro'
+import FinalCta from '~/components/home/FinalCta.astro'
+import Hero from '~/components/home/Hero.astro'
+import HowItWorks from '~/components/home/HowItWorks.astro'
+import PlanControl from '~/components/home/PlanControl.astro'
+import PortionExample from '~/components/home/PortionExample.astro'
+import Privacy from '~/components/home/Privacy.astro'
+import ProgressTeaser from '~/components/home/ProgressTeaser.astro'
 import BaseLayout from '~/layouts/BaseLayout.astro'
-import { site } from '~/config/site'
-import { hero } from '~/content/home'
+import { faq } from '~/content/faq'
 import { pageMeta } from '~/content/meta'
-import { softwareApplicationNode } from '~/lib/seo/structured-data'
+import { faqPageNode, softwareApplicationNode } from '~/lib/seo/structured-data'
 ---
 
 <BaseLayout
   {...pageMeta.home}
-  structuredData={[softwareApplicationNode()]}
+  structuredData={[softwareApplicationNode(), faqPageNode([...faq.entries])]}
   trackScrollDepth
 >
-  <section class="scaffold container">
-    <p class="status">{site.status}</p>
-    <h1>{hero.title}</h1>
-    <p class="subtitle">{hero.subtitle}</p>
-  </section>
+  <Hero />
+  <HowItWorks />
+  <PortionExample />
+  <Features />
+  <PlanControl />
+  <CookMode />
+  <EngineSection />
+  <Comparison />
+  <ProgressTeaser />
+  <Privacy />
+  <Faq />
+  <FinalCta />
 </BaseLayout>
-
-<style>
-  .scaffold {
-    display: grid;
-    gap: var(--space-5);
-    padding-block: var(--space-section);
-  }
-
-  .status {
-    justify-self: start;
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-pill);
-    background: var(--surface-muted);
-    color: var(--text-heading);
-    font-size: var(--text-sm);
-    font-weight: 600;
-  }
-
-  h1 {
-    max-width: 14ch;
-    font-size: var(--text-display);
-    line-height: var(--leading-tight);
-  }
-
-  .subtitle {
-    max-width: 36ch;
-    font-size: var(--text-lg);
-  }
-</style>

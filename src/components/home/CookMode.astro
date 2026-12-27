@@ -1,0 +1,178 @@
+---
+import PhoneFrame from '~/components/ui/PhoneFrame.astro'
+import PhotoPlaceholder from '~/components/ui/PhotoPlaceholder.astro'
+import { asOfPrefix, facts } from '~/content/facts'
+import { cookMode } from '~/content/home'
+import { formatAsOf } from '~/lib/format'
+
+const stat = facts.illustratedSteps
+---
+
+<section class="cook section" id="cook-mode" aria-labelledby="cook-title">
+  <div class="cook__inner container">
+    <div class="cook__visual" data-reveal>
+      <PhoneFrame
+        class="cook__phone"
+        screen={cookMode.screen}
+        sizes="(min-width: 60rem) 260px, 220px"
+      />
+    </div>
+    <div class="cook__text" data-reveal>
+      <p class="cook__eyebrow">{cookMode.eyebrow}</p>
+      <h2 id="cook-title">{cookMode.title}</h2>
+      <p class="cook__body">{cookMode.body}</p>
+      <p class="cook__stat">
+        <span class="cook__stat-value">{stat.value}</span>
+        <span class="cook__stat-label">
+          {cookMode.statLabel}
+          <small>
+            {asOfPrefix} {formatAsOf(stat.asOf)}
+          </small>
+        </span>
+      </p>
+    </div>
+  </div>
+  <div class="container">
+    <ol class="cook__steps" aria-label={`${cookMode.recipe}, step pictures`}>
+      {cookMode.steps.map((step) => (
+        <li class="cook__step" data-reveal>
+          <PhotoPlaceholder
+            class="cook__step-photo"
+            name={step.name}
+            label={step.title}
+          />
+          <p class="cook__step-title">{step.title}</p>
+          {step.text && <p class="cook__step-text">{step.text}</p>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .cook__inner {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  .cook__visual {
+    display: grid;
+    place-items: center;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(
+        circle at 50% 50%,
+        var(--color-cream-200) 0 45%,
+        transparent 45.5%
+      ),
+      var(--color-cream-300);
+  }
+
+  .cook__visual :global(.cook__phone) {
+    --phone-width: clamp(12rem, 50vw, 16rem);
+  }
+
+  .cook__text {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .cook__eyebrow {
+    color: var(--color-olive-700);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .cook h2 {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .cook__body {
+    max-width: 34rem;
+    font-size: var(--text-lg);
+  }
+
+  .cook__stat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-3);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-cream-300);
+  }
+
+  .cook__stat-value {
+    color: var(--text-heading);
+    font-family: var(--font-heading);
+    font-variation-settings: var(--font-soft);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cook__stat-label {
+    display: grid;
+    color: var(--text-heading);
+    font-weight: 600;
+  }
+
+  .cook__stat-label small {
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    font-weight: 500;
+  }
+
+  .cook__steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+    padding: 0;
+    list-style: none;
+  }
+
+  .cook__step {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .cook__step :global(.cook__step-photo) {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-md);
+  }
+
+  .cook__step :global(.photo-placeholder__label) {
+    display: none;
+  }
+
+  .cook__step-title {
+    color: var(--text-heading);
+    font-weight: 700;
+  }
+
+  .cook__step-text {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 60rem) {
+    .cook__inner {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-8);
+    }
+
+    .cook__steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+  }
+</style>
