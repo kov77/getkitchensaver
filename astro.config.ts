@@ -1,5 +1,6 @@
 import { defineConfig, fontProviders } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
+import { contentSecurityPolicy } from './src/config/content-security'
 import { site, unlistedPaths } from './src/config/site'
 import { siteBuild } from './src/integrations/site-build'
 
@@ -8,6 +9,12 @@ export default defineConfig({
   trailingSlash: 'never',
   build: {
     format: 'file',
+  },
+  markdown: {
+    syntaxHighlight: false,
+  },
+  security: {
+    csp: contentSecurityPolicy(process.env),
   },
   fonts: [
     {

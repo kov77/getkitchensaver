@@ -5,6 +5,7 @@ import Footer from '~/components/layout/Footer.astro'
 import Header from '~/components/layout/Header.astro'
 import StatusStrip from '~/components/layout/StatusStrip.astro'
 import Seo, { type SeoProps } from '~/components/seo/Seo.astro'
+import { inlineScripts } from '~/config/inline-scripts'
 import { site } from '~/config/site'
 import '~/styles/tokens.css'
 import '~/styles/base.css'
@@ -23,9 +24,7 @@ const { trackScrollDepth = false, ...seo } = Astro.props
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#faf1e8" />
     <meta name="color-scheme" content="light" />
-    <script is:inline>
-      document.documentElement.classList.add('js')
-    </script>
+    <script is:inline set:html={inlineScripts.enhancementFlag} />
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-body" preload />
     <Seo {...seo} />

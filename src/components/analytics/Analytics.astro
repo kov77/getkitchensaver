@@ -1,4 +1,5 @@
 ---
+import { inlineScripts } from '~/config/inline-scripts'
 import { site } from '~/config/site'
 
 const defaultScriptUrl = 'https://cloud.umami.is/script.js'
@@ -7,17 +8,7 @@ const scriptUrl = import.meta.env.PUBLIC_UMAMI_SCRIPT_URL || defaultScriptUrl
 const enabled = import.meta.env.SITE_ENV === 'production' && Boolean(websiteId)
 ---
 
-<script is:inline>
-  ;(() => {
-    const choice = new URLSearchParams(window.location.search).get('analytics')
-    try {
-      if (choice === 'off') window.localStorage.setItem('umami.disabled', '1')
-      if (choice === 'on') window.localStorage.removeItem('umami.disabled')
-    } catch {
-      return
-    }
-  })()
-</script>
+<script is:inline set:html={inlineScripts.analyticsChoice} />
 {enabled && (
   <script
     is:inline
