@@ -89,6 +89,16 @@ export const screens = {
     alt: 'When? step: start date Dec 27, 2026, 7 days, breakfast, lunch and dinner, up to 45 minutes of cooking per meal.',
     caption: caption('plan setup, when'),
   },
+  allergies: {
+    file: '15-allergies.png',
+    alt: 'Food allergies setup: Yes selected, and Peanuts picked from Milk, Eggs, Fish, Crustaceans, Molluscs, Tree nuts, Wheat, Soy, Sesame, Mustard, Sulphites and Other.',
+    caption: caption('allergy setup'),
+  },
+  'label-form': {
+    file: '11b-label-form.png',
+    alt: 'Confirm Soy sauce form: package name Tamari, gluten-free, ingredients as printed on the label, Soy marked under Contains, and a May contain list.',
+    caption: caption('label check form'),
+  },
   people: {
     file: '16-people.png',
     alt: 'Your people screen with Alex, 36, custom goal 2,600 kcal a day, and Jamie, 33, custom goal 1,800 kcal a day.',

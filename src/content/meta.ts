@@ -36,6 +36,33 @@ export const pageMeta = {
       'The KitchenSaver terms of use are being prepared. Contact us with any questions in the meantime.',
     path: '/terms',
   },
+  'meal-planning-for-couples': {
+    title: 'Meal planning app for couples · KitchenSaver',
+    description:
+      'One dish, two portions: plan meals as a couple with different calorie goals, tastes and dislikes. See how KitchenSaver splits each meal.',
+    path: '/meal-planning-for-couples',
+    ogImage: '/og/meal-planning-for-couples.png',
+    ogImageAlt:
+      'Meal planning for couples. KitchenSaver Cook Mode portions screen, December 2026 development build',
+  },
+  'family-meal-planning-with-allergies': {
+    title: 'Family meal planning with allergies · KitchenSaver',
+    description:
+      'Plan family meals around allergies and never-include foods. Hard rules that never bend, label checks, and an honest note on what we cannot promise.',
+    path: '/family-meal-planning-with-allergies',
+    ogImage: '/og/family-meal-planning-with-allergies.png',
+    ogImageAlt:
+      'Family meal planning with allergies. KitchenSaver profile screen with allergies, December 2026 development build',
+  },
+  'weekly-meal-plan-and-grocery-list': {
+    title: 'Weekly meal plan and grocery list app · KitchenSaver',
+    description:
+      'Plan 1, 3 or 7 days and get a grocery list grouped by store section. Mark what you already have and buy only the rest.',
+    path: '/weekly-meal-plan-and-grocery-list',
+    ogImage: '/og/weekly-meal-plan-and-grocery-list.png',
+    ogImageAlt:
+      'Weekly meal plan and grocery list. KitchenSaver shopping list screen, December 2026 development build',
+  },
   notFound: {
     title: 'Page not found · KitchenSaver',
     description:
