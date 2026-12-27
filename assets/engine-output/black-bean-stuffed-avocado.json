@@ -1,0 +1,57 @@
+{
+  "source": "KitchenSaver development build, Cook Mode screen, saved plan Dec 27, 2026 – Jan 2, 2027",
+  "capturedAt": "2026-12-27",
+  "screenshot": "assets/app-screens/02-portions.png",
+  "recipe": {
+    "title": "Black Bean Stuffed Avocado",
+    "cuisine": "International",
+    "totalMinutes": 12,
+    "activeMinutes": 12,
+    "servingsToCook": 3,
+    "perServing": { "kcal": 466, "proteinG": 17.2, "fatG": 22.9, "carbsG": 56.1 }
+  },
+  "people": [
+    {
+      "name": "Alex",
+      "dailyGoalKcal": 2600,
+      "allergies": [],
+      "portionFactor": 1.75,
+      "portionKcal": 816,
+      "mealTargetKcal": 780,
+      "proteinG": 30.1,
+      "fatG": 40.1,
+      "carbsG": 98.2
+    },
+    {
+      "name": "Jamie",
+      "dailyGoalKcal": 1800,
+      "allergies": ["Peanuts"],
+      "neverInclude": ["Mushrooms"],
+      "portionFactor": 1.25,
+      "portionKcal": 583,
+      "mealTargetKcal": 540,
+      "proteinG": 21.5,
+      "fatG": 28.6,
+      "carbsG": 70.2
+    }
+  ],
+  "day": {
+    "date": "2026-12-27",
+    "meals": [
+      "Tomato and Basil Scrambled Eggs with Avocado",
+      "Chili-Lime Shrimp and Corn Rice Bowls",
+      "Black Bean Stuffed Avocado"
+    ],
+    "alex": { "plannedKcal": 2340, "shareOfGoal": 0.9, "portionsKcal": 2405 },
+    "jamie": { "plannedKcal": 1620, "shareOfGoal": 0.9, "portionsKcal": 1660 },
+    "note": "Planned, not eaten. Portions are rounded to quarter servings, so they can differ from the planned part."
+  },
+  "ingredientsForAll": [
+    { "food": "Black beans, canned, drained", "grams": 555 },
+    { "food": "Avocado", "grams": 405 },
+    { "food": "Tomato", "grams": 360 },
+    { "food": "Cumin", "grams": 6 },
+    { "food": "Lime", "grams": 60 },
+    { "food": "Fresh cilantro", "grams": 24 }
+  ]
+}
