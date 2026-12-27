@@ -1,0 +1,38 @@
+---
+import { Font } from 'astro:assets'
+import Analytics from '~/components/analytics/Analytics.astro'
+import Seo, { type SeoProps } from '~/components/seo/Seo.astro'
+import { site } from '~/config/site'
+import '~/styles/tokens.css'
+import '~/styles/base.css'
+
+type Props = SeoProps & {
+  trackScrollDepth?: boolean
+}
+
+const { trackScrollDepth = false, ...seo } = Astro.props
+---
+
+<!doctype html>
+<html lang={site.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf1e8" />
+    <meta name="color-scheme" content="light" />
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-body" preload />
+    <Seo {...seo} />
+    <Analytics />
+  </head>
+  <body data-track-scroll-depth={trackScrollDepth ? 'true' : undefined}>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <slot name="header" />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

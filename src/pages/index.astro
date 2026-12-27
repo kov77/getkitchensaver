@@ -1,0 +1,48 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { site } from '~/config/site'
+import { hero } from '~/content/home'
+import { pageMeta } from '~/content/meta'
+import { softwareApplicationNode } from '~/lib/seo/structured-data'
+---
+
+<BaseLayout
+  {...pageMeta.home}
+  structuredData={[softwareApplicationNode()]}
+  trackScrollDepth
+>
+  <section class="scaffold container">
+    <p class="status">{site.status}</p>
+    <h1>{hero.title}</h1>
+    <p class="subtitle">{hero.subtitle}</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .scaffold {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-section);
+  }
+
+  .status {
+    justify-self: start;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-pill);
+    background: var(--surface-muted);
+    color: var(--text-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  h1 {
+    max-width: 14ch;
+    font-size: var(--text-display);
+    line-height: var(--leading-tight);
+  }
+
+  .subtitle {
+    max-width: 36ch;
+    font-size: var(--text-lg);
+  }
+</style>

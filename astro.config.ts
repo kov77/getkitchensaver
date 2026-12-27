@@ -1,0 +1,54 @@
+import { defineConfig, fontProviders } from 'astro/config'
+import sitemap from '@astrojs/sitemap'
+import { site } from './src/config/site'
+import { siteBuild } from './src/integrations/site-build'
+
+export default defineConfig({
+  site: site.url,
+  trailingSlash: 'never',
+  build: {
+    format: 'file',
+  },
+  fonts: [
+    {
+      provider: fontProviders.local(),
+      name: 'Fraunces',
+      cssVariable: '--font-display',
+      fallbacks: ['Georgia', 'serif'],
+      options: {
+        variants: [
+          {
+            src: [
+              '@fontsource-variable/fraunces/files/fraunces-latin-soft-normal.woff2',
+            ],
+            weight: '100 900',
+            style: 'normal',
+          },
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'Inter',
+      cssVariable: '--font-body',
+      fallbacks: ['system-ui', 'sans-serif'],
+      options: {
+        variants: [
+          {
+            src: [
+              '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+            ],
+            weight: '100 900',
+            style: 'normal',
+          },
+        ],
+      },
+    },
+  ],
+  integrations: [
+    siteBuild(),
+    sitemap({
+      filter: (page) => !page.endsWith('/404'),
+    }),
+  ],
+})
