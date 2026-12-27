@@ -20,7 +20,17 @@ Source: Google search suggestions for the US, English. A suggestion shows that p
 
 Not used, because they promise things the product does not do: "… to lose weight", "allergy free meal plan" (implies safety), "free".
 
+## Guide pages (Dec 27, 2026)
+
+| Page                                   | Title                                                | Main phrases                                                                                 |
+| -------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `/meal-planning-for-couples`           | Meal planning app for couples · KitchenSaver         | meal planning app for couples, different calorie goals, picky eaters                         |
+| `/family-meal-planning-with-allergies` | Family meal planning with allergies · KitchenSaver   | family meal planning with allergies, meal planner app for allergies, shared family meal plan |
+| `/weekly-meal-plan-and-grocery-list`   | Weekly meal plan and grocery list app · KitchenSaver | weekly meal plan and grocery list app, grocery list                                          |
+
+Texts live in `src/content/guides.ts`, one template renders all three (`src/pages/[guide].astro`). They are linked from the home page block "For your household" and the footer column "Guides". Each has its own OG image, breadcrumbs and FAQ markup.
+
 ## After launch
 
 - Every 4 weeks: Search Console → Performance → Queries. Compare with the table, add phrases that bring impressions, and send the list to the person writing the pages.
-- Pages that should be found: `/`, `/progress`, `/about`, and the stage 2 pages. Privacy and Terms are `noindex` while they are placeholders. Decide with the lawyer's text whether to open them.
+- Pages that should be found: `/`, `/progress`, `/about` and the three guide pages. Privacy and Terms are `noindex` while they are placeholders. Decide with the lawyer's text whether to open them.
