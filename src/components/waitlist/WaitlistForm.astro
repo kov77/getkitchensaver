@@ -4,7 +4,13 @@ import { waitlist } from '~/content/waitlist'
 const messages = JSON.stringify(waitlist.messages)
 ---
 
-<form class="waitlist" novalidate data-waitlist data-messages={messages}>
+<form
+  class="waitlist"
+  method="post"
+  novalidate
+  data-waitlist
+  data-messages={messages}
+>
   <div class="waitlist__row">
     <label class="waitlist__field">
       <span class="waitlist__label">{waitlist.emailLabel}</span>
