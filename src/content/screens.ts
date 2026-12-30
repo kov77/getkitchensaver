@@ -11,7 +11,7 @@ const caption = (screen: string) => `KitchenSaver ${screen}, ${build}`
 export const screens = {
   'plan-week': {
     file: '01-plan-week.png',
-    alt: 'KitchenSaver plan for Dec 27 to Jan 2: breakfast, lunch and dinner cards for Sunday, and calories for the day for Alex and Jamie.',
+    alt: 'KitchenSaver plan for Dec 27 to Jan 2 on Wed, Dec 30: Soft Polenta with Egg and Cherry Tomatoes, Quinoa Salad With Black Beans And Avocado and Teriyaki Salmon Rice Bowls, with calories for the day for Alex.',
     caption: caption('plan screen'),
   },
   'plan-marks': {
@@ -21,7 +21,7 @@ export const screens = {
   },
   portions: {
     file: '02-portions.png',
-    alt: 'Black Bean Stuffed Avocado in Cook Mode: Alex gets a 1.75× portion, 816 of 780 kcal, Jamie a 1.25× portion, 583 of 540 kcal, with protein, fat and carbs.',
+    alt: 'Teriyaki Salmon Rice Bowls recipe with portions: Alex gets a 1× portion, 719 of 780 kcal, Jamie a 0.75× portion, 539 of 540 kcal, with protein, fat and carbs.',
     caption: caption('Cook Mode portions'),
   },
   'portions-sheet': {
@@ -31,12 +31,12 @@ export const screens = {
   },
   'choose-menu': {
     file: '03-choose-menu.png',
-    alt: 'Choose a menu screen with Balanced, More variety and Shared ingredients options, 21 of 21 meals, and allergen notes on dish cards.',
+    alt: 'Choose a menu screen titled Balanced, with a menu to switch the variant, 21 of 21 meals, dishes for Wed, Dec 30 and allergen notes on dish cards.',
     caption: caption('menu choice screen'),
   },
   'other-dishes': {
     file: '04-other-dishes.png',
-    alt: 'Other dishes for Dinner: three alternatives with View recipe and Choose buttons, and Show other dishes below.',
+    alt: 'Other dishes for Dinner: Lemon Chicken Cutlets with Peas and Couscous, Beef Flank and Bean Sprouts Stir-Fry and Salmon and White Bean Smash, each with View recipe and Choose, and Show other dishes below.',
     caption: caption('Other dishes sheet'),
   },
   'replace-day': {
@@ -51,17 +51,17 @@ export const screens = {
   },
   'cook-step': {
     file: '06-cook-step.png',
-    alt: 'Cook Mode step 1 of 4, Prepare: a picture of black beans draining in a colander, with the step text and timing.',
+    alt: 'Cook Mode step 5 of 8: a picture of salmon brushed with teriyaki glaze next to broccoli on a sheet pan, with the step text, timing and the safe cooking temperature.',
     caption: caption('Cook Mode step'),
   },
   shopping: {
     file: '07-shopping.png',
-    alt: 'Shopping list grouped by store section, with Avocado showing 500 g at home and 1161.3 g more needed.',
+    alt: 'Shopping list grouped by store section, with Avocado showing 500 g at home and 1,161.3 g more needed.',
     caption: caption('shopping list'),
   },
   'have-amount': {
     file: '08-have-amount.png',
-    alt: 'How much do you have? sheet for Avocado with 500 g entered: the meals need 1661.3 g and anything missing stays on the list.',
+    alt: 'How much do you have? sheet for Avocado with 500 g entered: the meals need 1,661.3 g and anything missing stays on the list.',
     caption: caption('home amount sheet'),
   },
   person: {
@@ -106,12 +106,12 @@ export const screens = {
   },
   'day-calories': {
     file: '17-day-calories.png',
-    alt: 'Calories for this day: Alex planned 2,340 of 2,600 kcal and Jamie 1,620 of 1,800 kcal, marked planned, not eaten.',
+    alt: 'Calories for this day: Alex planned 2,340 of 2,600 kcal, 2,398 kcal in portions, and Jamie 1,620 of 1,800 kcal, 1,658 kcal in portions, marked planned, not eaten.',
     caption: caption('calories for the day'),
   },
   'shopping-item': {
     file: '20-shopping-item.png',
-    alt: 'Shopping item Avocado, 1661.3 g, listing the dishes and days it is needed for, with Mark as bought, I already have it and Don’t buy.',
+    alt: 'Shopping item Salmon fillet, 262.5 g, needed for Teriyaki Salmon Rice Bowls on Wed, Dec 30, with Mark as bought, I already have it and Don’t buy.',
     caption: caption('shopping item details'),
   },
 } as const satisfies Record<string, ScreenEntry>
