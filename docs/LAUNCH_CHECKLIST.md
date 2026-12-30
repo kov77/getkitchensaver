@@ -29,7 +29,7 @@ Hostinger → Domains → getkitchensaver.com → DNS / Nameservers. Send a scre
 1. Cloudflare → Workers & Pages → Create → Import a repository → GitHub → `kov77/getkitchensaver`.
 2. Name: `getkitchensaver` (the same as in `wrangler.jsonc`). Production branch: `main`.
 3. Build command: `pnpm build`. Keep the default deploy command (`npx wrangler deploy`) and the default preview command.
-4. Settings → Build → Variables and secrets: `PUBLIC_UMAMI_WEBSITE_ID`, `PUBLIC_LOOPS_FORM_ID`. Do not set `SITE_ENV`: builds of `main` are production, all other branches are previews with `noindex`.
+4. Settings → Build → Variables and secrets: `PUBLIC_UMAMI_WEBSITE_ID` = `d63bc52e-6516-483e-b999-541cbe617fc2`, `PUBLIC_LOOPS_FORM_ID` = `cmy616m982g550kx0j709780s`. Both are public: they appear in the page source anyway. Do not set `SITE_ENV`: builds of `main` are production, all other branches are previews with `noindex`.
 5. Node comes from `.nvmrc` and pnpm from `packageManager`, nothing to set.
 
 Builds of `main` fail while step 1 is open. That is intended: nothing unfinished goes live. Branch previews still build.
@@ -46,7 +46,7 @@ Builds of `main` fail while step 1 is open. That is intended: nothing unfinished
 
 ## 6. Waitlist (founder)
 
-`docs/WAITLIST.md`. The sending domain is `mail.getkitchensaver.com`. Its 7 records (MX, SPF and verification on `envelope.mail` / `_loops-verification.mail`, DMARC on `_dmarc.mail`, three DKIM CNAMEs on `*._domainkey.mail`) are in Cloudflare DNS since Dec 27, 2026. The DKIM CNAMEs must stay "DNS only".
+`docs/WAITLIST.md`. The sending domain is `mail.getkitchensaver.com`. Its 7 records (MX, SPF and verification on `envelope.mail` / `_loops-verification.mail`, DMARC on `_dmarc.mail`, three DKIM CNAMEs on `*._domainkey.mail`) are in Cloudflare DNS since Dec 27, 2026. The DKIM CNAMEs must stay "DNS only". Done on Dec 27, 2026: domain verified, the six custom properties created, double opt-in on with a published confirmation email from `hello@mail.getkitchensaver.com`. Left: the test from `docs/WAITLIST.md` once the site is live.
 
 ## 7. Analytics and search (founder)
 
