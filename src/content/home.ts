@@ -14,10 +14,6 @@ export const hero = {
     { icon: 'scale', label: 'No AI guesswork in the math' },
   ],
   phoneScreen: 'plan-week',
-  photo: {
-    name: 'hero-dish',
-    label: 'A dish from the KitchenSaver catalog',
-  },
 } as const
 
 export const howItWorks = {
