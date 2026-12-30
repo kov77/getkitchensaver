@@ -16,7 +16,7 @@ export const screens = {
   },
   'plan-marks': {
     file: '01b-plan-marks.png',
-    alt: 'Plan cards marked with a heart for Favorites and a thumbs down for Not for me.',
+    alt: 'Plan for Fri, Jan 1: Chicken Lettuce Cups with Lime and Chili marked with a thumbs down for Not for me, and Spanish Shrimp and Mussel Rice marked with a heart for Favorites.',
     caption: caption('plan screen with taste marks'),
   },
   portions: {
@@ -41,7 +41,7 @@ export const screens = {
   },
   'replace-day': {
     file: '05-replace-day.png',
-    alt: 'New dishes for Sun, Dec 27: three swaps, each shown as a new dish instead of the old one, with Apply changes: 3.',
+    alt: 'New dishes for Wed, Dec 30: Mango and Banana Chia Pudding, Rice Noodles Salad With Cooked Chicken And Mango and Tuna and White Beans, each shown instead of the old dish, with Apply changes: 3.',
     caption: caption('day replacement preview'),
   },
   'replace-week': {
@@ -71,7 +71,7 @@ export const screens = {
   },
   favorites: {
     file: '10-favorites.png',
-    alt: 'Favorites screen with Liked and Not for me tabs and four liked dishes.',
+    alt: 'Favorites screen with Liked and Not for me tabs: Lime Chicken and Rice Noodle Salad, Banana and Blueberry Oatmeal with Chia, Spaghetti With Tuna And Cherry Tomato, Mango, Banana and Oat Smoothie Bowls and Oven Chicken Breast With Beet And Carrot.',
     caption: caption('Favorites screen'),
   },
   labels: {
