@@ -1,6 +1,6 @@
 ---
 import PhoneFrame from '~/components/ui/PhoneFrame.astro'
-import PhotoPlaceholder from '~/components/ui/PhotoPlaceholder.astro'
+import CatalogPhoto from '~/components/ui/CatalogPhoto.astro'
 import SectionHeading from '~/components/ui/SectionHeading.astro'
 import { dayTotals, engineExample } from '~/content/engine-example'
 import { portionExample } from '~/content/home'
@@ -26,10 +26,12 @@ const shareOfPot = (factor: number) =>
 
     <div class="portions__layout">
       <figure class="portions__dish" data-reveal>
-        <PhotoPlaceholder
+        <CatalogPhoto
           class="portions__photo"
-          name={portionExample.photo.name}
-          label={portionExample.photo.label}
+          folder="dishes"
+          file={portionExample.photo.file}
+          alt={portionExample.photo.alt}
+          sizes="(min-width: 60rem) 288px, 90vw"
         />
         <figcaption class="portions__dish-meta">
           <span class="portions__dish-title">{recipe.title}</span>
@@ -173,7 +175,12 @@ const shareOfPot = (factor: number) =>
   }
 
   .portions__dish :global(.portions__photo) {
-    aspect-ratio: 4 / 3;
+    display: block;
+    width: 100%;
+    max-width: 22rem;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
     border-radius: var(--radius-lg);
   }
 

@@ -1,4 +1,4 @@
-import rawExample from '~assets/engine-output/black-bean-stuffed-avocado.json'
+import rawExample from '~assets/engine-output/teriyaki-salmon-rice-bowls.json'
 
 export type EnginePerson = {
   name: string

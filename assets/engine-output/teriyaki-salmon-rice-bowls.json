@@ -1,0 +1,60 @@
+{
+  "source": "KitchenSaver development build, recipe screen with portions, saved plan Dec 27, 2026 – Jan 2, 2027, dinner on Wed, Dec 30",
+  "capturedAt": "2026-12-30",
+  "screenshot": "assets/app-screens/02-portions.png",
+  "recipe": {
+    "title": "Teriyaki Salmon Rice Bowls",
+    "cuisine": "Japanese",
+    "totalMinutes": 31,
+    "activeMinutes": 19,
+    "servingsToCook": 1.75,
+    "perServing": { "kcal": 719, "proteinG": 41.9, "fatG": 22.5, "carbsG": 86.8 }
+  },
+  "people": [
+    {
+      "name": "Alex",
+      "dailyGoalKcal": 2600,
+      "allergies": [],
+      "portionFactor": 1,
+      "portionKcal": 719,
+      "mealTargetKcal": 780,
+      "proteinG": 41.9,
+      "fatG": 22.5,
+      "carbsG": 86.8
+    },
+    {
+      "name": "Jamie",
+      "dailyGoalKcal": 1800,
+      "allergies": ["Peanuts"],
+      "neverInclude": ["Mushrooms"],
+      "portionFactor": 0.75,
+      "portionKcal": 539,
+      "mealTargetKcal": 540,
+      "proteinG": 31.4,
+      "fatG": 16.9,
+      "carbsG": 65.1
+    }
+  ],
+  "day": {
+    "date": "2026-12-30",
+    "meals": [
+      "Soft Polenta with Egg and Cherry Tomatoes",
+      "Quinoa Salad With Black Beans And Avocado",
+      "Teriyaki Salmon Rice Bowls"
+    ],
+    "alex": { "plannedKcal": 2340, "shareOfGoal": 0.9, "portionsKcal": 2398 },
+    "jamie": { "plannedKcal": 1620, "shareOfGoal": 0.9, "portionsKcal": 1658 },
+    "note": "Planned, not eaten. Portions are rounded to quarter servings, so they can differ from the planned part."
+  },
+  "ingredientsForAll": [
+    { "food": "Salmon fillet (raw)", "grams": 262.5 },
+    { "food": "Soy sauce", "grams": 35 },
+    { "food": "Honey", "grams": 26.3 },
+    { "food": "Fresh ginger", "grams": 8.8 },
+    { "food": "Garlic cloves", "grams": 5.3 },
+    { "food": "Cornstarch", "grams": 5.3 },
+    { "food": "Broccoli", "grams": 218.8 },
+    { "food": "White rice, long-grain (raw)", "grams": 131.3 },
+    { "food": "Sesame seeds", "grams": 4.4 }
+  ]
+}

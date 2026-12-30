@@ -57,8 +57,8 @@ export const portionExample = {
   title: 'One dish, everyone’s portion.',
   lead: 'The engine cooks one recipe for the table and sizes each portion to that person’s goal for the meal. Nobody weighs or recalculates anything.',
   photo: {
-    name: 'black-bean-stuffed-avocado',
-    label: 'Black Bean Stuffed Avocado',
+    file: 'teriyaki-salmon-rice-bowls.webp',
+    alt: 'Teriyaki Salmon Rice Bowls: a glazed salmon fillet with sesame seeds on white rice, next to roasted broccoli.',
   },
   servingsLabel: 'servings to cook',
   minutesLabel: 'min in total',
@@ -70,7 +70,7 @@ export const portionExample = {
   ingredientsTitle: 'Cooked once, for everyone',
   dayTitle: 'Planned for the day',
   dayGoalLabel: 'of the daily goal',
-  caption: 'Real engine output for Black Bean Stuffed Avocado, Dec 27, 2026.',
+  caption: 'Real engine output for Teriyaki Salmon Rice Bowls, Dec 30, 2026.',
   screen: 'portions',
 } as const
 
@@ -98,7 +98,7 @@ export const features = {
       title: 'Cook once. Serve everyone their portion.',
       body: 'Many planners make a separate plan per person or leave you dividing grams by hand. KitchenSaver keeps one menu for the table and sizes each portion to that person’s own calorie goal.',
       status: 'built',
-      screens: ['people', 'portions-sheet'],
+      screens: ['people', 'portions'],
     },
     {
       id: 'safety',
@@ -198,20 +198,33 @@ export const cookMode = {
   body: 'One shared recipe, with each person’s portion listed separately. Every step has its own illustration, and each match was checked by hand against the food, the cut and the action in the text.',
   statLabel: 'steps illustrated',
   screen: 'cook-step',
-  recipe: 'Black Bean Stuffed Avocado',
+  recipe: 'Teriyaki Salmon Rice Bowls',
+  stepsLabel: 'Step pictures from the recipe',
   steps: [
     {
-      name: 'black-bean-stuffed-avocado-step-1',
-      title: 'Step 1 · Prepare',
-      text: 'Drain the black beans before weighing.',
+      file: 'teriyaki-salmon-step-4.webp',
+      alt: 'A whisk stirring a thick, glossy teriyaki glaze in a small pot on the stove.',
+      title: 'Step 4',
+      text: 'Simmer soy sauce, honey, ginger, garlic and cornstarch until the glaze thickens. Set half aside.',
     },
     {
-      name: 'black-bean-stuffed-avocado-step-2',
-      title: 'Step 2 · Prepare',
-      text: 'Halve the avocado, remove the pit and scoop out some flesh.',
+      file: 'teriyaki-salmon-step-5.webp',
+      alt: 'A pastry brush spreading teriyaki glaze over two raw salmon fillets on a sheet pan next to broccoli.',
+      title: 'Step 5',
+      text: 'Put the salmon and broccoli on a sheet pan and brush the salmon with the glaze from the pot.',
     },
-    { name: 'black-bean-stuffed-avocado-step-3', title: 'Step 3', text: '' },
-    { name: 'black-bean-stuffed-avocado-step-4', title: 'Step 4', text: '' },
+    {
+      file: 'teriyaki-salmon-step-6.webp',
+      alt: 'A fork flaking a roasted, glazed salmon fillet on the sheet pan with roasted broccoli.',
+      title: 'Step 6',
+      text: 'Roast until the salmon flakes easily.',
+    },
+    {
+      file: 'teriyaki-salmon-step-7.webp',
+      alt: 'A food thermometer in the thickest part of a glazed salmon fillet, with roasted broccoli on the pan.',
+      title: 'Step 7',
+      text: 'Check that a food thermometer reads 158°F (70°C) in the thickest part of the fish.',
+    },
   ],
 } as const satisfies {
   eyebrow: string
@@ -220,7 +233,13 @@ export const cookMode = {
   statLabel: string
   screen: ScreenKey
   recipe: string
-  steps: ReadonlyArray<{ name: string; title: string; text: string }>
+  stepsLabel: string
+  steps: ReadonlyArray<{
+    file: string
+    alt: string
+    title: string
+    text: string
+  }>
 }
 
 export const engine = {

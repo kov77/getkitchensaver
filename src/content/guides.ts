@@ -124,7 +124,7 @@ export const guides = {
         id: 'couples-portions',
         eyebrow: 'One recipe',
         title: 'Cook once, split by goal.',
-        body: 'When you create a plan, you choose who is eating. Each dish is cooked once, and the engine works out a portion for each of you, like 1.75 × serving and 1.25 × serving, with calories, protein, fat and carbs for each.',
+        body: 'When you create a plan, you choose who is eating. Each dish is cooked once, and the engine works out a portion for each of you, like a 1× portion and a 0.75× portion, with calories, protein, fat and carbs for each.',
         screens: ['create-who', 'portions'],
       },
       {

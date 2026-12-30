@@ -1,6 +1,6 @@
 ---
 import PhoneFrame from '~/components/ui/PhoneFrame.astro'
-import PhotoPlaceholder from '~/components/ui/PhotoPlaceholder.astro'
+import CatalogPhoto from '~/components/ui/CatalogPhoto.astro'
 import { asOfPrefix, facts } from '~/content/facts'
 import { cookMode } from '~/content/home'
 import { formatAsOf } from '~/lib/format'
@@ -33,13 +33,19 @@ const stat = facts.illustratedSteps
     </div>
   </div>
   <div class="container">
-    <ol class="cook__steps" aria-label={`${cookMode.recipe}, step pictures`}>
+    <p class="cook__recipe" id="cook-recipe">
+      <span>{cookMode.stepsLabel}</span>
+      {cookMode.recipe}
+    </p>
+    <ol class="cook__steps" aria-labelledby="cook-recipe">
       {cookMode.steps.map((step) => (
         <li class="cook__step" data-reveal>
-          <PhotoPlaceholder
+          <CatalogPhoto
             class="cook__step-photo"
-            name={step.name}
-            label={step.title}
+            folder="steps"
+            file={step.file}
+            alt={step.alt}
+            sizes="(min-width: 80rem) 280px, (min-width: 60rem) 22vw, 45vw"
           />
           <p class="cook__step-title">{step.title}</p>
           {step.text && <p class="cook__step-text">{step.text}</p>}
@@ -130,11 +136,32 @@ const stat = facts.illustratedSteps
     font-weight: 500;
   }
 
+  .cook__recipe {
+    display: grid;
+    gap: var(--space-1);
+    margin-top: var(--space-8);
+    color: var(--text-heading);
+    font-family: var(--font-heading);
+    font-variation-settings: var(--font-soft);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .cook__recipe span {
+    color: var(--color-olive-700);
+    font-family: var(--font-text);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
   .cook__steps {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-4);
-    margin-top: var(--space-8);
+    margin-top: var(--space-5);
     padding: 0;
     list-style: none;
   }
@@ -146,7 +173,11 @@ const stat = facts.illustratedSteps
   }
 
   .cook__step :global(.cook__step-photo) {
+    display: block;
+    width: 100%;
+    height: auto;
     aspect-ratio: 4 / 3;
+    object-fit: cover;
     border-radius: var(--radius-md);
   }
 
