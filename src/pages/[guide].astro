@@ -1,0 +1,145 @@
+---
+import type { GetStaticPaths } from 'astro'
+import GuideCards from '~/components/guides/GuideCards.astro'
+import GuideRoadmap from '~/components/guides/GuideRoadmap.astro'
+import GuideRules from '~/components/guides/GuideRules.astro'
+import GuideSection from '~/components/guides/GuideSection.astro'
+import GuideStore from '~/components/guides/GuideStore.astro'
+import Faq from '~/components/home/Faq.astro'
+import FinalCta from '~/components/home/FinalCta.astro'
+import PortionExample from '~/components/home/PortionExample.astro'
+import PageHeader from '~/components/layout/PageHeader.astro'
+import PillButton from '~/components/ui/PillButton.astro'
+import SectionHeading from '~/components/ui/SectionHeading.astro'
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import {
+  guideCommon,
+  guidePath,
+  guides,
+  guideSlugs,
+  type Guide,
+} from '~/content/guides'
+import { pageMeta } from '~/content/meta'
+import { faqPageNode } from '~/lib/seo/structured-data'
+
+export const getStaticPaths = (() =>
+  guideSlugs.map((slug) => ({
+    params: { guide: slug },
+    props: { guide: guides[slug] },
+  }))) satisfies GetStaticPaths
+
+type Props = {
+  guide: Guide
+}
+
+const { guide } = Astro.props
+const breadcrumbs = [{ name: guide.breadcrumb, path: guidePath(guide.slug) }]
+const relatedSlugs = guideSlugs.filter((slug) => slug !== guide.slug)
+---
+
+<BaseLayout
+  {...pageMeta[guide.slug]}
+  breadcrumbs={breadcrumbs}
+  structuredData={[faqPageNode([...guide.faq.entries])]}
+>
+  <PageHeader
+    title={guide.title}
+    eyebrow={guide.eyebrow}
+    lead={guide.lead}
+    breadcrumbs={breadcrumbs}
+  >
+    <div class="guide-hero">
+      <PillButton href="#waitlist" size="lg" ctaLocation="guide">
+        {guideCommon.waitlistCta}
+      </PillButton>
+    </div>
+  </PageHeader>
+
+  <section class="guide-problem section" aria-labelledby="problem-title">
+    <div class="container" data-reveal>
+      <p class="guide-problem__eyebrow">{guideCommon.problemEyebrow}</p>
+      <h2 id="problem-title">{guide.problem.title}</h2>
+      {guide.problem.paragraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+  </section>
+
+  <section class="guide-sections section" aria-labelledby="sections-title">
+    <div class="container">
+      <SectionHeading
+        id="sections-title"
+        eyebrow={guideCommon.sectionsEyebrow}
+        title={guide.sectionsTitle}
+        rules
+      />
+      <div class="guide-sections__list">
+        {guide.sections.map((section, index) => (
+          <GuideSection section={section} reverse={index % 2 === 1} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {guide.slug === 'meal-planning-for-couples' && <PortionExample />}
+  {guide.slug === 'family-meal-planning-with-allergies' && <GuideRules />}
+  {guide.slug === 'weekly-meal-plan-and-grocery-list' && <GuideStore />}
+
+  <GuideRoadmap roadmap={guide.roadmap} />
+
+  <Faq
+    eyebrow={guideCommon.faqEyebrow}
+    title={guide.faq.title}
+    entries={guide.faq.entries}
+  />
+
+  <GuideCards
+    id="related"
+    eyebrow={guideCommon.relatedEyebrow}
+    title={guideCommon.relatedTitle}
+    slugs={relatedSlugs}
+  />
+
+  <FinalCta />
+</BaseLayout>
+
+<style>
+  .guide-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-3);
+  }
+
+  .guide-problem .container {
+    display: grid;
+    gap: var(--space-4);
+    max-width: calc(44rem + var(--container-padding) * 2);
+    font-size: var(--text-lg);
+  }
+
+  .guide-problem__eyebrow {
+    color: var(--color-olive-700);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .guide-problem h2 {
+    font-size: var(--text-3xl);
+    line-height: 1.1;
+  }
+
+  .guide-sections__list {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  @media (min-width: 60rem) {
+    .guide-sections__list {
+      gap: var(--space-9);
+    }
+  }
+</style>

@@ -1,0 +1,350 @@
+---
+import Icon from '~/components/ui/Icon.astro'
+import SectionHeading from '~/components/ui/SectionHeading.astro'
+import StatusBadge from '~/components/ui/StatusBadge.astro'
+import { asOfPrefix, facts, type FactKey } from '~/content/facts'
+import { engine } from '~/content/home'
+import { formatAsOf } from '~/lib/format'
+
+const statKeys: Array<FactKey> = [
+  'recipes',
+  'foods',
+  'automatedTests',
+  'architectureDecisions',
+]
+const stats = statKeys.map((key) => facts[key])
+---
+
+<section class="engine section" id="engine" aria-labelledby="engine-title">
+  <div class="container">
+    <SectionHeading
+      id="engine-title"
+      eyebrow={engine.eyebrow}
+      title={engine.title}
+      lead={engine.lead}
+      tone="inverse"
+    />
+
+    <div class="engine__columns">
+      <div class="engine__column engine__column--does" data-reveal>
+        <div class="engine__column-head">
+          <span class="engine__column-icon">
+            <Icon name="sparkle" size={22} />
+          </span>
+          <h3>{engine.aiDoesTitle}</h3>
+          <StatusBadge status="next" class="engine__badge" />
+        </div>
+        <ul>
+          {engine.aiDoes.map((item) => (
+            <li>
+              <Icon name="check" size={18} />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="engine__column engine__column--never" data-reveal>
+        <div class="engine__column-head">
+          <span class="engine__column-icon">
+            <Icon name="shield" size={22} />
+          </span>
+          <h3>{engine.aiNeverTitle}</h3>
+        </div>
+        <ul>
+          {engine.aiNever.map((item) => (
+            <li>
+              <Icon name="cross" size={18} />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <p class="engine__without" data-reveal>
+      {engine.withoutAi}
+    </p>
+
+    <div class="engine__flow-wrap" data-reveal>
+      <h3 class="engine__flow-title">{engine.flowTitle}</h3>
+      <ol class="engine__flow">
+        {engine.flow.map((step, index) => (
+          <li class="engine__node">
+            <span class="engine__node-index" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <span class="engine__node-title">{step.title}</span>
+            <span class="engine__node-body">{step.body}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="engine__bottom">
+      <ul class="engine__principles" data-reveal>
+        {engine.principles.map((principle) => (
+          <li>
+            <Icon name="check" size={18} />
+            {principle}
+          </li>
+        ))}
+      </ul>
+      <div class="engine__stats" data-reveal>
+        <h3 class="visually-hidden">{engine.statsTitle}</h3>
+        <dl>
+          {stats.map((stat) => (
+            <div class="engine__stat">
+              <dt>{stat.label}</dt>
+              <dd>
+                <span class="engine__stat-value">{stat.value}</span>
+                <span class="engine__stat-date">
+                  {asOfPrefix} {formatAsOf(stat.asOf)}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .engine {
+    position: relative;
+    background: var(--color-olive-900);
+    color: var(--color-cream-200);
+  }
+
+  .engine :focus-visible {
+    outline-color: var(--focus-ring-on-brand);
+  }
+
+  .engine h3 {
+    color: var(--color-cream-100);
+  }
+
+  .engine__columns {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .engine__column {
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: rgb(248 236 214 / 6%);
+    box-shadow: inset 0 0 0 1px rgb(248 236 214 / 12%);
+  }
+
+  .engine__column-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .engine__column-head h3 {
+    font-size: var(--text-xl);
+  }
+
+  .engine__column-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--color-cream-200);
+    color: var(--color-olive-800);
+  }
+
+  .engine :global(.engine__badge) {
+    box-shadow: inset 0 0 0 1.5px var(--color-cream-200);
+    color: var(--color-cream-200);
+  }
+
+  .engine__column ul,
+  .engine__principles {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .engine__column li,
+  .engine__principles li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .engine__column li :global(svg),
+  .engine__principles li :global(svg) {
+    flex: none;
+    margin-top: 0.2em;
+    color: var(--color-olive-300);
+  }
+
+  .engine__column--never li :global(svg) {
+    color: #f0b8a8;
+  }
+
+  .engine__without {
+    margin-top: var(--space-5);
+    color: var(--color-olive-300);
+    text-align: center;
+  }
+
+  .engine__flow-wrap {
+    margin-top: var(--space-8);
+  }
+
+  .engine__flow-title {
+    margin-bottom: var(--space-5);
+    font-size: var(--text-xl);
+    text-align: center;
+  }
+
+  .engine__flow {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .engine__node {
+    position: relative;
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--space-4) var(--space-4) 3.75rem;
+    border-radius: var(--radius-md);
+    background: var(--color-cream-100);
+    color: var(--text-body);
+  }
+
+  .engine__node:last-child {
+    background: var(--color-cream-200);
+    box-shadow: inset 0 0 0 2px var(--color-olive-300);
+  }
+
+  .engine__node:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: calc(var(--space-3) * -1);
+    left: 1.85rem;
+    width: 2px;
+    height: var(--space-3);
+    background: var(--color-olive-300);
+  }
+
+  .engine__node-index {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    color: var(--color-olive-700);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .engine__node-title {
+    color: var(--text-heading);
+    font-weight: 700;
+  }
+
+  .engine__node-body {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .engine__bottom {
+    display: grid;
+    gap: var(--space-7);
+    margin-top: var(--space-8);
+  }
+
+  .engine__stats dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .engine__stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: rgb(248 236 214 / 6%);
+    box-shadow: inset 0 0 0 1px rgb(248 236 214 / 12%);
+  }
+
+  .engine__stat dt {
+    order: 2;
+    color: var(--color-cream-200);
+    font-size: var(--text-sm);
+  }
+
+  .engine__stat dd {
+    display: contents;
+  }
+
+  .engine__stat-value {
+    order: 1;
+  }
+
+  .engine__stat-date {
+    order: 3;
+  }
+
+  .engine__stat-value {
+    color: var(--color-cream-100);
+    font-family: var(--font-heading);
+    font-variation-settings: var(--font-soft);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .engine__stat-date {
+    color: var(--color-olive-300);
+    font-size: var(--text-xs);
+  }
+
+  @media (min-width: 48rem) {
+    .engine__columns {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .engine__flow {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .engine__node {
+      align-content: start;
+      padding: var(--space-5) var(--space-4) var(--space-4);
+    }
+
+    .engine__node-index {
+      position: static;
+    }
+
+    .engine__node:not(:last-child)::after {
+      top: 50%;
+      right: calc(var(--space-4) * -1);
+      bottom: auto;
+      left: auto;
+      width: var(--space-4);
+      height: 2px;
+    }
+
+    .engine__bottom {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+</style>

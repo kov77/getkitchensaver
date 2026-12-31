@@ -1,0 +1,80 @@
+:root {
+  --color-cream-50: #fffaf3;
+  --color-cream-100: #faf1e8;
+  --color-cream-200: #f8ecd6;
+  --color-cream-300: #e8dec3;
+  --color-cream-400: #e5dcbf;
+  --color-olive-300: #bfba97;
+  --color-olive-500: #6a6e3d;
+  --color-olive-700: #4c4f13;
+  --color-olive-800: #4a491c;
+  --color-olive-900: #37361a;
+  --color-plum-900: #2c0713;
+  --color-plum-700: #4a2532;
+  --color-ink-600: #5a4a4e;
+  --color-app-green: #146449;
+  --color-app-surface: #f6f7f2;
+  --color-warning: #9c4a1a;
+  --color-white: #ffffff;
+
+  --surface-page: var(--color-cream-100);
+  --surface-raised: var(--color-cream-50);
+  --surface-muted: var(--color-cream-300);
+  --surface-brand: var(--color-olive-800);
+  --text-heading: var(--color-plum-900);
+  --text-body: var(--color-plum-700);
+  --text-muted: var(--color-ink-600);
+  --text-on-brand: var(--color-cream-200);
+  --accent: var(--color-olive-800);
+  --accent-hover: var(--color-olive-900);
+  --accent-soft: var(--color-cream-400);
+  --rule: var(--color-olive-300);
+  --focus-ring: var(--color-olive-800);
+  --focus-ring-on-brand: var(--color-cream-200);
+
+  --font-heading: var(--font-display);
+  --font-text: var(--font-body);
+  --font-soft: 'SOFT' 100;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.625rem);
+  --text-3xl: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+  --text-display: clamp(2.75rem, 1.8rem + 4.6vw, 5.25rem);
+
+  --leading-tight: 1.04;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+
+  --container-width: 74rem;
+  --container-narrow: 46rem;
+  --container-padding: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 1px 2px rgb(44 7 19 / 6%), 0 8px 24px rgb(44 7 19 / 7%);
+  --shadow-phone:
+    0 2px 4px rgb(44 7 19 / 8%), 0 24px 48px -12px rgb(55 54 26 / 30%);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+  --duration-slow: 700ms;
+}

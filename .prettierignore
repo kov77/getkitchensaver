@@ -3,7 +3,5 @@ dist/
 .wrangler/
 node_modules/
 pnpm-lock.yaml
-docs/SITE_AGENT_BRIEF.md
 assets/
-CLAUDE.md
-.claude/
+docs/SITE_*.md

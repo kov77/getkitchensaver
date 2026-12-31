@@ -1,0 +1,315 @@
+---
+import { waitlist } from '~/content/waitlist'
+
+const messages = JSON.stringify(waitlist.messages)
+---
+
+<form
+  class="waitlist"
+  method="post"
+  novalidate
+  data-waitlist
+  data-messages={messages}
+>
+  <div class="waitlist__row">
+    <label class="waitlist__field">
+      <span class="waitlist__label">{waitlist.emailLabel}</span>
+      <input
+        type="email"
+        name="email"
+        required
+        autocomplete="email"
+        inputmode="email"
+        placeholder={waitlist.emailPlaceholder}
+      />
+    </label>
+    <button
+      class="waitlist__submit"
+      type="submit"
+      data-label={waitlist.submit}
+      data-submitting={waitlist.submitting}
+    >
+      {waitlist.submit}
+    </button>
+  </div>
+
+  <fieldset class="waitlist__platforms">
+    <legend>{waitlist.platformLegend}</legend>
+    {waitlist.platforms.map((platform) => (
+      <label class="waitlist__chip">
+        <input type="radio" name="platform" value={platform.value} />
+        <span>{platform.label}</span>
+      </label>
+    ))}
+  </fieldset>
+
+  <label class="waitlist__consent">
+    <input type="checkbox" name="consent" required />
+    <span>
+      {waitlist.consentBefore} <a href="/privacy">{waitlist.consentLink}</a>.
+    </span>
+  </label>
+
+  <div class="waitlist__trap" aria-hidden="true">
+    <label>
+      {waitlist.honeypotLabel}
+      <input type="text" name="company" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+
+  <p class="waitlist__status" role="status" aria-live="polite" data-status></p>
+  <noscript>
+    <p class="waitlist__status">{waitlist.noscript}</p>
+  </noscript>
+</form>
+
+<script>
+  import { track } from '~/lib/analytics'
+  import type { Platform } from '~/lib/analytics/events'
+  import { describeSource, getFirstTouch } from '~/lib/attribution'
+  import { resolveWaitlistAdapter } from '~/lib/waitlist'
+
+  type MessageKey =
+    | 'success'
+    | 'unconfigured'
+    | 'network'
+    | 'rejected'
+    | 'rate_limited'
+    | 'invalid'
+
+  const toPlatform = (value: FormDataEntryValue | null): Platform =>
+    value === 'iphone' || value === 'android' ? value : 'not_specified'
+
+  document
+    .querySelectorAll<HTMLFormElement>('[data-waitlist]')
+    .forEach((form) => {
+      const status = form.querySelector<HTMLElement>('[data-status]')
+      const button = form.querySelector<HTMLButtonElement>(
+        'button[type="submit"]',
+      )
+      const messages = JSON.parse(form.dataset.messages ?? '{}') as Record<
+        MessageKey,
+        string
+      >
+      let pending = false
+
+      const show = (key: MessageKey, tone: 'success' | 'error') => {
+        if (!status) return
+        status.textContent = messages[key]
+        status.dataset.tone = tone
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault()
+        if (pending || !button) return
+        const data = new FormData(form)
+        if (String(data.get('company') ?? '').trim() !== '') return
+        if (!form.checkValidity()) {
+          show('invalid', 'error')
+          form.querySelector<HTMLInputElement>(':invalid')?.focus()
+          return
+        }
+
+        pending = true
+        button.disabled = true
+        button.textContent = button.dataset.submitting ?? button.textContent
+        form.setAttribute('aria-busy', 'true')
+
+        const firstTouch = getFirstTouch()
+        const platform = toPlatform(data.get('platform'))
+        try {
+          const result = await resolveWaitlistAdapter().submit({
+            email: String(data.get('email')).trim(),
+            platform,
+            firstTouch,
+          })
+          if (result.ok) {
+            show('success', 'success')
+            track('waitlist_submit', {
+              platform,
+              source: describeSource(firstTouch),
+            })
+            form.reset()
+          } else {
+            show(result.reason, 'error')
+            track('waitlist_error', { reason: result.reason })
+          }
+        } catch {
+          show('network', 'error')
+          track('waitlist_error', { reason: 'network' })
+        } finally {
+          pending = false
+          button.disabled = false
+          button.textContent = button.dataset.label ?? button.textContent
+          form.removeAttribute('aria-busy')
+        }
+      })
+    })
+</script>
+
+<style>
+  .waitlist {
+    display: grid;
+    gap: var(--space-4);
+    width: 100%;
+    max-width: 34rem;
+    text-align: left;
+  }
+
+  .waitlist__row {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .waitlist__field {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .waitlist__label,
+  .waitlist__platforms legend {
+    color: var(--color-cream-100);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .waitlist input[type='email'] {
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0 var(--space-5);
+    border: 2px solid transparent;
+    border-radius: var(--radius-pill);
+    background: var(--color-cream-50);
+    color: var(--color-plum-900);
+    font-size: var(--text-base);
+  }
+
+  .waitlist input[type='email']::placeholder {
+    color: var(--text-muted);
+  }
+
+  .waitlist input[type='email']:focus-visible {
+    border-color: var(--color-cream-200);
+    outline: 3px solid var(--color-cream-200);
+    outline-offset: 2px;
+  }
+
+  .waitlist__submit {
+    align-self: end;
+    min-height: 3.5rem;
+    padding: 0 var(--space-6);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-cream-200);
+    color: var(--color-plum-900);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .waitlist__submit:hover {
+    background: var(--color-cream-50);
+  }
+
+  .waitlist__submit:disabled {
+    cursor: progress;
+    opacity: 0.75;
+  }
+
+  .waitlist :focus-visible {
+    outline-color: var(--focus-ring-on-brand);
+  }
+
+  .waitlist__platforms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .waitlist__platforms legend {
+    float: left;
+    margin-right: var(--space-2);
+  }
+
+  .waitlist__chip {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .waitlist__chip input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+
+  .waitlist__chip span {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    border: 1.5px solid rgb(248 236 214 / 40%);
+    border-radius: var(--radius-pill);
+    color: var(--color-cream-100);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .waitlist__chip input:checked + span {
+    border-color: var(--color-cream-200);
+    background: var(--color-cream-200);
+    color: var(--color-plum-900);
+  }
+
+  .waitlist__chip input:focus-visible + span {
+    outline: 3px solid var(--color-cream-200);
+    outline-offset: 2px;
+  }
+
+  .waitlist__consent {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    color: var(--color-cream-200);
+    font-size: var(--text-sm);
+  }
+
+  .waitlist__consent input {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.1rem;
+    accent-color: var(--color-cream-200);
+  }
+
+  .waitlist__consent a {
+    color: var(--color-cream-100);
+  }
+
+  .waitlist__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .waitlist__status {
+    min-height: 1.5em;
+    color: var(--color-cream-100);
+    font-weight: 600;
+  }
+
+  .waitlist__status[data-tone='error'] {
+    color: #ffd9c7;
+  }
+
+  @media (min-width: 40rem) {
+    .waitlist__row {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+</style>

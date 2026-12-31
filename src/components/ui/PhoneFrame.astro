@@ -1,0 +1,114 @@
+---
+import Screenshot from '~/components/ui/Screenshot.astro'
+import { screens, type ScreenKey } from '~/content/screens'
+
+type Props = {
+  screen: ScreenKey
+  sizes: string
+  priority?: boolean
+  showCaption?: boolean
+  class?: string
+}
+
+const {
+  screen,
+  sizes,
+  priority = false,
+  showCaption = false,
+  class: className,
+} = Astro.props
+const caption = screens[screen].caption
+---
+
+<figure class:list={['phone', className]}>
+  <div class="phone__body">
+    <div class="phone__screen">
+      <Screenshot
+        class="phone__image"
+        screen={screen}
+        sizes={sizes}
+        priority={priority}
+      />
+      <span class="phone__island" aria-hidden="true"></span>
+    </div>
+  </div>
+  <figcaption
+    class:list={['phone__caption', { 'visually-hidden': !showCaption }]}
+  >
+    {caption}
+  </figcaption>
+</figure>
+
+<style>
+  .phone {
+    --phone-width: 16rem;
+    width: var(--phone-width);
+    max-width: 100%;
+  }
+
+  .phone__body {
+    position: relative;
+    padding: calc(var(--phone-width) * 0.034);
+    border-radius: calc(var(--phone-width) * 0.165);
+    background: linear-gradient(145deg, #3a3832, #1d1c18 45%, #2b2a25);
+    box-shadow:
+      inset 0 0 0 1.5px rgb(255 255 255 / 12%),
+      inset 0 0 0 4px #121110,
+      var(--shadow-phone);
+  }
+
+  .phone__body::before,
+  .phone__body::after {
+    content: '';
+    position: absolute;
+    width: 3px;
+    border-radius: 2px;
+    background: #2b2a25;
+  }
+
+  .phone__body::before {
+    top: 22%;
+    left: -2px;
+    height: 12%;
+    box-shadow: 0 calc(var(--phone-width) * 0.2) 0 #2b2a25;
+  }
+
+  .phone__body::after {
+    top: 28%;
+    right: -2px;
+    height: 16%;
+  }
+
+  .phone__screen {
+    position: relative;
+    overflow: hidden;
+    border-radius: calc(var(--phone-width) * 0.135);
+    background: var(--color-app-surface);
+    aspect-ratio: 1206 / 2622;
+  }
+
+  .phone__screen :global(img),
+  .phone__screen :global(.screenshot-missing) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .phone__island {
+    position: absolute;
+    top: 2.6%;
+    left: 50%;
+    width: 31%;
+    height: 4%;
+    border-radius: 999px;
+    background: #0b0b0a;
+    transform: translateX(-50%);
+  }
+
+  .phone__caption {
+    margin-top: var(--space-3);
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    text-align: center;
+  }
+</style>

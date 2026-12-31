@@ -1,0 +1,117 @@
+---
+type Props = {
+  id: string
+  title: string
+  eyebrow?: string
+  lead?: string
+  align?: 'center' | 'start'
+  rules?: boolean
+  tone?: 'default' | 'inverse'
+}
+
+const {
+  id,
+  title,
+  eyebrow,
+  lead,
+  align = 'center',
+  rules = false,
+  tone = 'default',
+} = Astro.props
+---
+
+<header
+  class:list={[
+    'section-heading',
+    `section-heading--${align}`,
+    `section-heading--${tone}`,
+  ]}
+  data-reveal
+>
+  {eyebrow && <p class="section-heading__eyebrow">{eyebrow}</p>}
+  <div class:list={['section-heading__row', { 'has-rules': rules }]}>
+    {rules && <span class="section-heading__rule" aria-hidden="true" />}
+    <h2 id={id}>{title}</h2>
+    {rules && <span class="section-heading__rule" aria-hidden="true" />}
+  </div>
+  {lead && <p class="section-heading__lead">{lead}</p>}
+</header>
+
+<style>
+  .section-heading {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-7);
+  }
+
+  .section-heading--center {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .section-heading__eyebrow {
+    color: var(--color-olive-700);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .section-heading__row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    width: 100%;
+  }
+
+  .section-heading--center .section-heading__row {
+    justify-content: center;
+  }
+
+  .section-heading h2 {
+    max-width: 22ch;
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .section-heading__rule {
+    display: none;
+    flex: 1;
+    max-width: 16rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-olive-500);
+    opacity: 0.6;
+  }
+
+  .section-heading__lead {
+    max-width: 40rem;
+    color: var(--text-body);
+    font-size: var(--text-lg);
+  }
+
+  .section-heading--inverse .section-heading__eyebrow {
+    color: var(--color-olive-300);
+  }
+
+  .section-heading--inverse h2 {
+    color: var(--color-cream-100);
+  }
+
+  .section-heading--inverse .section-heading__lead {
+    color: var(--color-cream-200);
+  }
+
+  @media (min-width: 48rem) {
+    .has-rules h2 {
+      max-width: none;
+      flex: none;
+    }
+
+    .section-heading__rule {
+      display: block;
+    }
+  }
+</style>

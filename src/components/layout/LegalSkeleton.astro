@@ -1,0 +1,98 @@
+---
+import PageHeader from '~/components/layout/PageHeader.astro'
+import Icon from '~/components/ui/Icon.astro'
+import { site } from '~/config/site'
+import { legalNotice } from '~/content/pages'
+
+type Props = {
+  page: 'privacy' | 'terms'
+  title: string
+  eyebrow: string
+  lead: string
+  breadcrumb: string
+}
+
+const { page, title, eyebrow, lead, breadcrumb } = Astro.props
+const breadcrumbs = [{ name: breadcrumb, path: `/${page}` }]
+---
+
+<PageHeader
+  title={title}
+  eyebrow={eyebrow}
+  lead={lead}
+  breadcrumbs={breadcrumbs}
+/>
+<div class="container">
+  <div class="legal">
+    <section
+      class="legal__notice"
+      aria-labelledby="legal-notice-title"
+      data-release-blocker={`legal-text:${page}`}
+    >
+      <h2 id="legal-notice-title">{legalNotice.title}</h2>
+      <p>{legalNotice.body}</p>
+      <p class="legal__status">
+        <span>{`${legalNotice.statusLabel}:`}</span>
+        {` ${legalNotice.status}`}
+      </p>
+    </section>
+
+    <slot />
+
+    <section class="legal__contact" aria-labelledby="legal-contact-title">
+      <h2 id="legal-contact-title">{legalNotice.contactTitle}</h2>
+      <p>{legalNotice.contactBody}</p>
+      <a href={`mailto:${site.contactEmail}`}>
+        <Icon name="mail" size={18} />
+        {site.contactEmail}
+      </a>
+    </section>
+  </div>
+</div>
+
+<style>
+  .legal {
+    display: grid;
+    gap: var(--space-7);
+    max-width: var(--container-narrow);
+    padding-top: var(--space-4);
+  }
+
+  .legal h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .legal__notice {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 2px dashed var(--color-olive-500);
+    border-radius: var(--radius-lg);
+    background: var(--surface-raised);
+  }
+
+  .legal__status {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .legal__status span {
+    color: var(--text-heading);
+    font-weight: 700;
+  }
+
+  .legal__contact {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+  }
+
+  .legal__contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-olive-800);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+</style>

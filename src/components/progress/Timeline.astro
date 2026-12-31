@@ -1,0 +1,169 @@
+---
+import { progressPage, timeline } from '~/content/progress'
+---
+
+<section class="timeline" aria-labelledby="timeline-title">
+  <div class="timeline__head">
+    <h2 id="timeline-title">{progressPage.timelineTitle}</h2>
+    <p>{progressPage.startedNote}</p>
+  </div>
+  <ol class="timeline__list">
+    {timeline.map((entry) => (
+      <li class="timeline__entry" data-reveal>
+        <div class="timeline__meta">
+          <time datetime={entry.isoDate}>{entry.date}</time>
+          <span class="timeline__tags">
+            {entry.tags.map((tag) => (
+              <span class="timeline__tag">{tag}</span>
+            ))}
+          </span>
+        </div>
+        <article class="timeline__card">
+          <h3>{entry.title}</h3>
+          <ul>
+            {entry.points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </article>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .timeline {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .timeline__head {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .timeline__head h2 {
+    font-size: var(--text-3xl);
+  }
+
+  .timeline__head p {
+    color: var(--text-muted);
+  }
+
+  .timeline__list {
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+    padding: 0 0 0 var(--space-6);
+    list-style: none;
+  }
+
+  .timeline__list::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.4rem;
+    width: 2px;
+    background: var(--color-cream-300);
+  }
+
+  .timeline__entry {
+    position: relative;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .timeline__entry::before {
+    content: '';
+    position: absolute;
+    top: 0.3rem;
+    left: calc(var(--space-6) * -1);
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 3px solid var(--surface-page);
+    border-radius: 50%;
+    background: var(--color-olive-800);
+  }
+
+  .timeline__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .timeline__tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .timeline__tag {
+    padding: 0.05rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface-muted);
+    color: var(--text-heading);
+    font-size: var(--text-xs);
+  }
+
+  .timeline__card {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    box-shadow: 0 1px 2px rgb(44 7 19 / 6%);
+  }
+
+  .timeline__card h3 {
+    font-size: var(--text-xl);
+  }
+
+  .timeline__card ul {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: 1.1rem;
+  }
+
+  .timeline__card li::marker {
+    color: var(--color-olive-500);
+  }
+
+  @media (min-width: 60rem) {
+    .timeline__list {
+      padding-left: 0;
+    }
+
+    .timeline__list::before {
+      left: calc(12rem + var(--space-6) - 1px);
+    }
+
+    .timeline__entry {
+      grid-template-columns: 12rem 1fr;
+      gap: var(--space-8);
+    }
+
+    .timeline__entry::before {
+      left: calc(12rem + var(--space-6) - 0.425rem);
+    }
+
+    .timeline__meta {
+      flex-direction: column;
+      align-items: flex-end;
+      padding-top: var(--space-5);
+      text-align: right;
+    }
+
+    .timeline__tags {
+      justify-content: flex-end;
+    }
+
+    .timeline__entry::before {
+      top: calc(var(--space-5) + 0.3rem);
+    }
+  }
+</style>

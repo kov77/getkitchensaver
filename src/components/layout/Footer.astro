@@ -1,0 +1,199 @@
+---
+import Logo from '~/components/layout/Logo.astro'
+import Icon from '~/components/ui/Icon.astro'
+import OliveSprig from '~/components/ui/OliveSprig.astro'
+import { site } from '~/config/site'
+import { footer } from '~/content/layout'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="site-footer">
+  <OliveSprig class="site-footer__sprig" olive={false} />
+  <div class="site-footer__inner container">
+    <div class="site-footer__brand">
+      <Logo tone="inverse" />
+      <p class="site-footer__tagline">{footer.tagline}</p>
+      <p class="site-footer__status">{footer.statusNote}</p>
+    </div>
+    {footer.columns.map((column, index) => (
+      <nav
+        class:list={[
+          'site-footer__column',
+          `site-footer__column--${index + 1}`,
+        ]}
+        aria-label={column.title}
+      >
+        <h2>{column.title}</h2>
+        <ul>
+          {column.links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+    <div class="site-footer__column site-footer__column--contact">
+      <h2>{footer.contactTitle}</h2>
+      <a class="site-footer__mail" href={`mailto:${site.contactEmail}`}>
+        <Icon name="mail" size={18} />
+        <span>{site.contactEmail}</span>
+      </a>
+    </div>
+  </div>
+  <div class="site-footer__legal container">
+    <p>{footer.disclaimer}</p>
+    <p>
+      © {year} {site.name}
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    margin-top: var(--space-section);
+    padding-block: var(--space-8) var(--space-6);
+    background: var(--color-olive-900);
+    color: var(--color-cream-200);
+  }
+
+  .site-footer :global(.site-footer__sprig) {
+    position: absolute;
+    right: -2rem;
+    bottom: -3rem;
+    width: 18rem;
+    color: rgb(248 236 214 / 6%);
+    transform: rotate(-12deg);
+    pointer-events: none;
+  }
+
+  .site-footer__inner {
+    position: relative;
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .site-footer__brand {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+
+  .site-footer__tagline {
+    font-family: var(--font-heading);
+    font-variation-settings: var(--font-soft);
+    font-size: var(--text-lg);
+    color: var(--color-cream-100);
+  }
+
+  .site-footer__status {
+    color: var(--color-olive-300);
+    font-size: var(--text-sm);
+  }
+
+  .site-footer__column h2 {
+    margin-bottom: var(--space-3);
+    color: var(--color-olive-300);
+    font-family: var(--font-text);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .site-footer__column ul {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer a {
+    color: var(--color-cream-100);
+    text-decoration-color: rgb(248 236 214 / 40%);
+  }
+
+  .site-footer a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .site-footer :focus-visible {
+    outline-color: var(--focus-ring-on-brand);
+  }
+
+  .site-footer__column ul a {
+    text-decoration: none;
+  }
+
+  .site-footer__column ul a:hover {
+    text-decoration: underline;
+  }
+
+  .site-footer__mail {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    overflow-wrap: anywhere;
+  }
+
+  .site-footer__legal {
+    position: relative;
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+    border-top: 1px solid rgb(248 236 214 / 14%);
+    color: var(--color-olive-300);
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 48rem) {
+    .site-footer__inner {
+      grid-template-areas:
+        'brand contact contact'
+        'first second third';
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .site-footer__brand {
+      grid-area: brand;
+    }
+
+    .site-footer__column--1 {
+      grid-area: first;
+    }
+
+    .site-footer__column--2 {
+      grid-area: second;
+    }
+
+    .site-footer__column--3 {
+      grid-area: third;
+    }
+
+    .site-footer__column--contact {
+      grid-area: contact;
+    }
+
+    .site-footer__mail {
+      white-space: nowrap;
+    }
+
+    .site-footer__legal {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .site-footer__inner {
+      grid-template-areas: 'brand first second third contact';
+      grid-template-columns: minmax(0, 1.2fr) repeat(4, auto);
+      justify-content: space-between;
+      column-gap: var(--space-6);
+    }
+  }
+</style>

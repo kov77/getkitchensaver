@@ -1,0 +1,18 @@
+---
+import LegalSkeleton from '~/components/layout/LegalSkeleton.astro'
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { pageMeta } from '~/content/meta'
+import { termsPage } from '~/content/pages'
+
+const breadcrumbs = [{ name: termsPage.breadcrumb, path: '/terms' }]
+---
+
+<BaseLayout {...pageMeta.terms} breadcrumbs={breadcrumbs} indexable={false}>
+  <LegalSkeleton
+    page="terms"
+    title={termsPage.title}
+    eyebrow={termsPage.eyebrow}
+    lead={termsPage.lead}
+    breadcrumb={termsPage.breadcrumb}
+  />
+</BaseLayout>

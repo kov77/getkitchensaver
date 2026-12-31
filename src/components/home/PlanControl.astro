@@ -1,0 +1,190 @@
+---
+import Icon from '~/components/ui/Icon.astro'
+import PhoneFrame from '~/components/ui/PhoneFrame.astro'
+import SectionHeading from '~/components/ui/SectionHeading.astro'
+import { planControl } from '~/content/home'
+---
+
+<section
+  class="control section section--raised"
+  aria-labelledby="control-title"
+>
+  <div class="container">
+    <SectionHeading
+      id="control-title"
+      eyebrow={planControl.eyebrow}
+      title={planControl.title}
+      lead={planControl.lead}
+    />
+    <ol
+      class="control__options"
+      tabindex="0"
+      aria-label={planControl.optionsLabel}
+    >
+      {planControl.options.map((option, index) => (
+        <li class="control__option" data-reveal>
+          <div class="control__visual">
+            <PhoneFrame
+              class="control__phone"
+              screen={option.screen}
+              sizes="(min-width: 60rem) 220px, 200px"
+            />
+          </div>
+          <p class="control__scope">
+            <span aria-hidden="true">{index + 1}</span>
+            {option.title}
+          </p>
+          <p class="control__body">{option.body}</p>
+        </li>
+      ))}
+    </ol>
+    <ul class="control__notes" data-reveal>
+      {planControl.notes.map((note) => (
+        <li>
+          <span class="control__check">
+            <Icon name="check" size={18} />
+          </span>
+          {note}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .control__options {
+    display: grid;
+    gap: var(--space-8);
+    padding: 0;
+    list-style: none;
+  }
+
+  .control__option {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .control__visual {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    padding: var(--space-6) var(--space-4);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(
+      180deg,
+      var(--color-cream-300),
+      var(--color-cream-100)
+    );
+  }
+
+  .control__visual :global(.control__phone) {
+    --phone-width: 13rem;
+  }
+
+  .control__scope {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    color: var(--text-heading);
+    font-family: var(--font-heading);
+    font-variation-settings: var(--font-soft);
+    font-size: var(--text-xl);
+    font-weight: 700;
+  }
+
+  .control__scope span {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--text-on-brand);
+    font-family: var(--font-text);
+    font-size: var(--text-sm);
+  }
+
+  .control__body {
+    max-width: 22rem;
+  }
+
+  .control__notes {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    box-shadow: var(--shadow-soft);
+    list-style: none;
+  }
+
+  .control__notes li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .control__check {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--color-olive-800);
+  }
+
+  @media (min-width: 60rem) {
+    .control__options {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+    }
+
+    .control__option:nth-child(2) {
+      transition-delay: 120ms;
+    }
+
+    .control__option:nth-child(3) {
+      transition-delay: 240ms;
+    }
+
+    .control__visual :global(.control__phone) {
+      --phone-width: clamp(11rem, 14vw, 13rem);
+    }
+
+    .control__notes {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+      padding: var(--space-6);
+    }
+  }
+
+  @media (max-width: 59.99rem) {
+    .control__options {
+      display: flex;
+      gap: var(--space-4);
+      margin-inline: calc(var(--container-padding) * -1);
+      padding: var(--space-2) var(--container-padding) var(--space-4);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--container-padding);
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-olive-300) transparent;
+    }
+
+    .control__options > li {
+      flex: 0 0 min(82%, 22rem);
+      scroll-snap-align: start;
+    }
+
+    .control__options:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+</style>

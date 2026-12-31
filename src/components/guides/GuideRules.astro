@@ -1,0 +1,139 @@
+---
+import Icon from '~/components/ui/Icon.astro'
+import SectionHeading from '~/components/ui/SectionHeading.astro'
+import { rulesBlock } from '~/content/guides'
+---
+
+<section class="rules section" aria-labelledby="rules-title">
+  <div class="container">
+    <SectionHeading
+      id="rules-title"
+      eyebrow={rulesBlock.eyebrow}
+      title={rulesBlock.title}
+      lead={rulesBlock.lead}
+    />
+    <div class="rules__grid" data-reveal>
+      <div class="rules__card rules__card--hard">
+        <h3>
+          <Icon name="lock" size={20} />
+          {rulesBlock.hard.title}
+        </h3>
+        <ul>
+          {rulesBlock.hard.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="rules__card">
+        <h3>
+          <Icon name="sparkle" size={20} />
+          {rulesBlock.soft.title}
+        </h3>
+        <ul>
+          {rulesBlock.soft.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <p class="rules__test" data-reveal>
+      <Icon name="check" size={18} />
+      {rulesBlock.testNote}
+    </p>
+    <aside class="rules__limits" aria-labelledby="limits-title" data-reveal>
+      <h3 id="limits-title">{rulesBlock.limitsTitle}</h3>
+      <p>{rulesBlock.limits}</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .rules .container {
+    display: grid;
+    gap: var(--space-5);
+    max-width: calc(var(--container-narrow) + var(--container-padding) * 2);
+  }
+
+  .rules__grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .rules__card {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .rules__card--hard {
+    background: var(--surface-brand);
+    color: var(--color-cream-200);
+  }
+
+  .rules__card h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xl);
+  }
+
+  .rules__card--hard h3 {
+    color: var(--color-cream-100);
+  }
+
+  .rules__card ul {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .rules__card li {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--color-cream-100);
+    color: var(--text-heading);
+    font-weight: 500;
+  }
+
+  .rules__card--hard li {
+    background: rgb(248 236 214 / 12%);
+    color: var(--color-cream-100);
+  }
+
+  .rules__test {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    color: var(--text-body);
+  }
+
+  .rules__test :global(svg) {
+    flex: none;
+    margin-top: 0.2rem;
+    color: var(--color-olive-700);
+  }
+
+  .rules__limits {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border: 1.5px dashed var(--color-olive-500);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+  }
+
+  .rules__limits h3 {
+    font-size: var(--text-lg);
+  }
+
+  @media (min-width: 48rem) {
+    .rules__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

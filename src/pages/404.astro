@@ -1,0 +1,55 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { notFound } from '~/content/home'
+import { pageMeta } from '~/content/meta'
+---
+
+<BaseLayout {...pageMeta.notFound} indexable={false}>
+  <section class="not-found container">
+    <p class="eyebrow">{notFound.eyebrow}</p>
+    <h1>{notFound.title}</h1>
+    <p>{notFound.body}</p>
+    <a
+      class="home-link"
+      href="/"
+      data-analytics-event="cta_click"
+      data-analytics-location="not_found"
+    >
+      {notFound.cta}
+    </a>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    padding-block: var(--space-section);
+  }
+
+  .eyebrow {
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  h1 {
+    font-size: var(--text-3xl);
+  }
+
+  .home-link {
+    margin-top: var(--space-3);
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--text-on-brand);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background var(--duration-fast) var(--ease-out);
+  }
+
+  .home-link:hover {
+    background: var(--accent-hover);
+  }
+</style>

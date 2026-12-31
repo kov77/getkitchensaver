@@ -1,0 +1,92 @@
+---
+import type { CtaLocation } from '~/lib/analytics/events'
+
+type Props = {
+  href: string
+  variant?: 'primary' | 'cream' | 'ghost'
+  size?: 'md' | 'lg'
+  ctaLocation?: CtaLocation
+  class?: string
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  ctaLocation,
+  class: className,
+} = Astro.props
+---
+
+<a
+  class:list={['pill', `pill--${variant}`, `pill--${size}`, className]}
+  href={href}
+  data-analytics-event={ctaLocation ? 'cta_click' : undefined}
+  data-analytics-location={ctaLocation}
+>
+  <slot />
+</a>
+
+<style>
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: 0.55rem 1.4rem;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .pill:active {
+    transform: translateY(1px);
+  }
+
+  .pill--lg {
+    min-height: 3.5rem;
+    padding: 0.8rem 2.1rem;
+    font-size: var(--text-lg);
+  }
+
+  .pill--primary {
+    background: var(--accent);
+    color: var(--text-on-brand);
+  }
+
+  .pill--primary:hover {
+    background: var(--accent-hover);
+  }
+
+  .pill--cream {
+    background: var(--color-cream-200);
+    color: var(--color-plum-900);
+  }
+
+  .pill--cream:hover {
+    background: var(--color-cream-50);
+  }
+
+  .pill--cream:focus-visible {
+    outline-color: var(--focus-ring-on-brand);
+  }
+
+  .pill--ghost {
+    padding-inline: var(--space-2);
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+
+  .pill--ghost:hover {
+    text-decoration-thickness: 2px;
+  }
+</style>

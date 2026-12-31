@@ -1,0 +1,129 @@
+---
+import PhoneFrame from '~/components/ui/PhoneFrame.astro'
+import type { GuideSection } from '~/content/guides'
+
+type Props = {
+  section: GuideSection
+  reverse: boolean
+}
+
+const { section, reverse } = Astro.props
+---
+
+<article
+  class:list={['guide-row', { 'guide-row--reverse': reverse }]}
+  aria-labelledby={`${section.id}-title`}
+>
+  <div class="guide-row__text" data-reveal>
+    <p class="guide-row__eyebrow">{section.eyebrow}</p>
+    <h3 id={`${section.id}-title`}>{section.title}</h3>
+    <p class="guide-row__body">{section.body}</p>
+  </div>
+  <div class="guide-row__visual" data-reveal>
+    <div
+      class:list={[
+        'guide-row__phones',
+        { 'guide-row__phones--pair': section.screens.length > 1 },
+      ]}
+    >
+      {section.screens.map((screen, index) => (
+        <PhoneFrame
+          class:list={['guide-row__phone', `guide-row__phone--${index}`]}
+          screen={screen}
+          sizes="(min-width: 60rem) 240px, 190px"
+        />
+      ))}
+    </div>
+  </div>
+</article>
+
+<style>
+  .guide-row {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .guide-row__text {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 30rem;
+  }
+
+  .guide-row__eyebrow {
+    color: var(--color-olive-700);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .guide-row h3 {
+    font-size: var(--text-2xl);
+    line-height: 1.15;
+  }
+
+  .guide-row__body {
+    font-size: var(--text-lg);
+  }
+
+  .guide-row__visual {
+    display: grid;
+    place-items: center;
+    min-height: 20rem;
+    padding: var(--space-6) var(--space-4);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(
+        circle at 50% 55%,
+        var(--color-cream-200) 0 42%,
+        transparent 42.5%
+      ),
+      var(--color-cream-300);
+    overflow: hidden;
+  }
+
+  .guide-row__phones {
+    display: flex;
+    justify-content: center;
+  }
+
+  .guide-row__phones :global(.guide-row__phone) {
+    --phone-width: clamp(10rem, 42vw, 14rem);
+  }
+
+  .guide-row__phones--pair :global(.guide-row__phone--0) {
+    z-index: 1;
+    transform: rotate(-3deg);
+  }
+
+  .guide-row__phones--pair :global(.guide-row__phone--1) {
+    --phone-width: clamp(8.5rem, 36vw, 12rem);
+    margin-top: var(--space-7);
+    margin-left: -2.5rem;
+    transform: rotate(4deg);
+  }
+
+  @media (min-width: 60rem) {
+    .guide-row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-8);
+    }
+
+    .guide-row--reverse .guide-row__text {
+      order: 2;
+    }
+
+    .guide-row__visual {
+      min-height: 30rem;
+    }
+
+    .guide-row__phones :global(.guide-row__phone) {
+      --phone-width: clamp(12rem, 16vw, 15rem);
+    }
+
+    .guide-row__phones--pair :global(.guide-row__phone--1) {
+      --phone-width: clamp(10.5rem, 13vw, 13rem);
+    }
+  }
+</style>

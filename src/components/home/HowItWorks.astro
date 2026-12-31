@@ -1,0 +1,153 @@
+---
+import Icon from '~/components/ui/Icon.astro'
+import PhoneFrame from '~/components/ui/PhoneFrame.astro'
+import SectionHeading from '~/components/ui/SectionHeading.astro'
+import { howItWorks } from '~/content/home'
+---
+
+<section
+  class="how section"
+  id="how-it-works"
+  aria-labelledby="how-it-works-title"
+>
+  <div class="container">
+    <SectionHeading
+      id="how-it-works-title"
+      title={howItWorks.title}
+      lead={howItWorks.lead}
+      rules
+    />
+    <ol class="how__steps" tabindex="0" aria-label={howItWorks.stepsLabel}>
+      {howItWorks.steps.map((step, index) => (
+        <li class="how__step" data-reveal>
+          <div class="how__visual">
+            <PhoneFrame
+              class="how__phone"
+              screen={step.screen}
+              sizes="(min-width: 60rem) 220px, 200px"
+            />
+          </div>
+          <div class="how__text">
+            <span class="how__icon">
+              <Icon name={step.icon} size={26} />
+            </span>
+            <p class="how__number">Step {index + 1}</p>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .how__steps {
+    display: grid;
+    gap: var(--space-8);
+    padding: 0;
+    list-style: none;
+  }
+
+  .how__step {
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .how__visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    padding-block: var(--space-5);
+  }
+
+  .how__visual::before {
+    content: '';
+    position: absolute;
+    width: min(18rem, 80%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent-soft);
+  }
+
+  .how__visual :global(.how__phone) {
+    --phone-width: 13rem;
+    position: relative;
+  }
+
+  .how__text {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: center;
+    max-width: 22rem;
+  }
+
+  .how__icon {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: var(--space-2);
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--color-olive-800);
+  }
+
+  .how__number {
+    color: var(--color-olive-700);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .how__step h3 {
+    font-size: var(--text-2xl);
+  }
+
+  @media (min-width: 60rem) {
+    .how__steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+    }
+
+    .how__step:nth-child(2) {
+      transition-delay: 120ms;
+    }
+
+    .how__step:nth-child(3) {
+      transition-delay: 240ms;
+    }
+
+    .how__visual :global(.how__phone) {
+      --phone-width: clamp(11rem, 15vw, 13.5rem);
+    }
+  }
+
+  @media (max-width: 59.99rem) {
+    .how__steps {
+      display: flex;
+      gap: var(--space-4);
+      margin-inline: calc(var(--container-padding) * -1);
+      padding: var(--space-2) var(--container-padding) var(--space-4);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--container-padding);
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-olive-300) transparent;
+    }
+
+    .how__steps > li {
+      flex: 0 0 min(82%, 22rem);
+      scroll-snap-align: start;
+    }
+
+    .how__steps:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+</style>

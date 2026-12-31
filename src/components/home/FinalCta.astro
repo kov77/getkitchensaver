@@ -1,0 +1,93 @@
+---
+import OliveSprig from '~/components/ui/OliveSprig.astro'
+import WaitlistForm from '~/components/waitlist/WaitlistForm.astro'
+import { finalCta } from '~/content/home'
+
+type Props = {
+  title?: string
+  body?: string
+}
+
+const { title = finalCta.title, body = finalCta.body } = Astro.props
+---
+
+<section class="final section" id="waitlist" aria-labelledby="waitlist-title">
+  <div class="container">
+    <div class="final__panel" data-reveal>
+      <OliveSprig class="final__sprig final__sprig--left" olive={false} />
+      <OliveSprig class="final__sprig final__sprig--right" />
+      <h2 id="waitlist-title">{title}</h2>
+      <p class="final__body">{body}</p>
+      <WaitlistForm />
+    </div>
+  </div>
+</section>
+
+<style>
+  .final {
+    padding-bottom: 0;
+  }
+
+  .final__panel {
+    position: relative;
+    display: grid;
+    gap: var(--space-4);
+    justify-items: center;
+    overflow: hidden;
+    padding: var(--space-8) var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--surface-brand);
+    color: var(--color-cream-200);
+    text-align: center;
+  }
+
+  .final h2 {
+    position: relative;
+    max-width: 18ch;
+    color: var(--color-cream-100);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .final__body {
+    position: relative;
+    max-width: 32rem;
+    margin-bottom: var(--space-4);
+    font-size: var(--text-lg);
+  }
+
+  .final :global(.final__sprig) {
+    position: absolute;
+    width: 10rem;
+    color: rgb(248 236 214 / 9%);
+    pointer-events: none;
+  }
+
+  .final :global(.final__sprig--left) {
+    bottom: -2rem;
+    left: -2rem;
+    transform: rotate(-20deg) scaleX(-1);
+  }
+
+  .final :global(.final__sprig--right) {
+    top: -1.5rem;
+    right: -1.5rem;
+    transform: rotate(160deg);
+  }
+
+  .final :global(.waitlist) {
+    position: relative;
+  }
+
+  @media (min-width: 60rem) {
+    .final__panel {
+      padding: var(--space-9) var(--space-8);
+      border-radius: 2.5rem;
+    }
+
+    .final :global(.final__sprig) {
+      width: 16rem;
+    }
+  }
+</style>

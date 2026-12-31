@@ -1,0 +1,278 @@
+---
+import Icon from '~/components/ui/Icon.astro'
+import OliveSprig from '~/components/ui/OliveSprig.astro'
+import PhoneFrame from '~/components/ui/PhoneFrame.astro'
+import PillButton from '~/components/ui/PillButton.astro'
+import { hero } from '~/content/home'
+import { waitlistHref } from '~/content/layout'
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__panel">
+    <svg
+      class="hero__curve"
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M0 0H86C95 22 99 52 93 100H0Z"></path>
+    </svg>
+    <OliveSprig class="hero__sprig" />
+    <div class="hero__content">
+      <h1 id="hero-title">
+        {hero.titleLines.map((line) => (
+          <>
+            <span>{line}</span>{' '}
+          </>
+        ))}
+      </h1>
+      <p class="hero__subtitle">{hero.subtitle}</p>
+      <div class="hero__actions">
+        <PillButton
+          href={waitlistHref}
+          variant="cream"
+          size="lg"
+          ctaLocation="hero"
+        >
+          {hero.primaryCta}
+        </PillButton>
+        <a class="hero__secondary" href="#how-it-works">
+          {hero.secondaryCta}
+          <Icon name="arrowRight" size={18} />
+        </a>
+      </div>
+      <ul class="hero__highlights">
+        {hero.highlights.map((highlight) => (
+          <li>
+            <span class="hero__highlight-icon">
+              <Icon name={highlight.icon} size={18} />
+            </span>
+            {highlight.label}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="hero__media">
+    <PhoneFrame
+      class="hero__phone"
+      screen={hero.phoneScreen}
+      sizes="(min-width: 60rem) 260px, 200px"
+      priority
+    />
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+  }
+
+  .hero__panel {
+    position: relative;
+    overflow: hidden;
+    padding: var(--space-7) var(--container-padding) var(--space-8);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    background: var(--surface-brand);
+    color: var(--color-cream-100);
+  }
+
+  .hero__curve {
+    display: none;
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-5);
+    max-width: 44rem;
+  }
+
+  .hero h1 span {
+    display: block;
+  }
+
+  .hero h1 {
+    color: var(--color-cream-100);
+    font-size: clamp(2.35rem, 9.6vw, 4.5rem);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.025em;
+  }
+
+  .hero__subtitle {
+    max-width: 30ch;
+    color: var(--color-cream-200);
+    font-size: var(--text-xl);
+    line-height: 1.4;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-2);
+  }
+
+  .hero__secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    color: var(--color-cream-100);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgb(248 236 214 / 45%);
+    text-underline-offset: 0.3em;
+  }
+
+  .hero__secondary:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .hero__secondary :global(svg) {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .hero__secondary:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .hero :focus-visible {
+    outline-color: var(--focus-ring-on-brand);
+  }
+
+  .hero__highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero__highlights li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.4rem 0.9rem 0.4rem 0.45rem;
+    border: 1px solid rgb(248 236 214 / 18%);
+    border-radius: var(--radius-pill);
+    background: rgb(248 236 214 / 8%);
+    color: var(--color-cream-100);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .hero__highlight-icon {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--color-cream-200);
+    color: var(--color-olive-800);
+  }
+
+  .hero :global(.hero__sprig) {
+    position: absolute;
+    right: -1.5rem;
+    bottom: -2rem;
+    width: 9rem;
+    color: rgb(248 236 214 / 10%);
+    transform: rotate(18deg);
+    pointer-events: none;
+  }
+
+  .hero__media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: var(--space-7) var(--container-padding) var(--space-8);
+    background: radial-gradient(
+      circle min(40vw, 11rem) at 50% 50%,
+      var(--color-cream-300) 98%,
+      transparent 100%
+    );
+  }
+
+  .hero__media :global(.hero__phone) {
+    --phone-width: clamp(11rem, 46vw, 14rem);
+    position: relative;
+    transform: rotate(3deg);
+    animation: phone-rise var(--duration-slow) var(--ease-out) 120ms both;
+  }
+
+  @keyframes phone-rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px) rotate(3deg);
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .hero {
+      min-height: clamp(38rem, 72vh, 46rem);
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero h1 {
+      font-size: clamp(3.2rem, 5.2vw, 4.75rem);
+    }
+
+    .hero__panel {
+      z-index: 1;
+      display: grid;
+      align-items: center;
+      width: 58%;
+      padding: var(--space-8) 0 var(--space-8)
+        max(
+          var(--container-padding),
+          calc((100vw - var(--container-width)) / 2)
+        );
+      border-radius: 0;
+      background: none;
+    }
+
+    .hero__curve {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: var(--surface-brand);
+    }
+
+    .hero__content {
+      padding-right: 3rem;
+    }
+
+    .hero :global(.hero__sprig) {
+      right: auto;
+      bottom: -2.5rem;
+      left: -3.5rem;
+      width: 11rem;
+      transform: rotate(-24deg) scaleX(-1);
+    }
+
+    .hero__media {
+      position: absolute;
+      inset: 0 0 0 54%;
+      padding: var(--space-7) var(--space-6);
+      background: radial-gradient(
+        circle min(15vw, 15rem) at 50% 50%,
+        var(--color-cream-300) 98%,
+        transparent 100%
+      );
+    }
+
+    .hero__media :global(.hero__phone) {
+      --phone-width: clamp(13rem, 16vw, 15.5rem);
+    }
+  }
+</style>
