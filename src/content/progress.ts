@@ -19,13 +19,25 @@ export const stages: Array<Stage> = [
   { name: 'App core', status: 'done' },
   { name: 'Catalog', status: 'done' },
   { name: 'Reliability', status: 'in_progress' },
-  { name: 'Adaptive planning', status: 'next' },
+  { name: 'Adaptive planning', status: 'in_progress' },
   { name: 'AI input', status: 'next' },
   { name: 'Beta', status: 'next' },
   { name: 'Store launch', status: 'next' },
 ]
 
 export const timeline: Array<TimelineEntry> = [
+  {
+    date: 'Dec 29, 2026',
+    isoDate: '2026-12-29',
+    tags: ['App', 'Hardening'],
+    title: 'Account deletion and a sturdier app',
+    points: [
+      'Delete your account, with its sign-in, from the account screen.',
+      'The shopping list stays open offline, and a lost connection is named.',
+      'Large text fits the screens, and dates and numbers follow the phone’s locale.',
+      'Automated checks of the main path and of a lost network on iPhone.',
+    ],
+  },
   {
     date: 'Dec 24–26, 2026',
     isoDate: '2026-12-26',
@@ -34,6 +46,7 @@ export const timeline: Array<TimelineEntry> = [
     points: [
       'All 2,149 recipe steps now have an illustration.',
       'Each match was checked by hand: the food, the cut and the action in the step text.',
+      'Times and temperatures in the steps stand out in bold.',
     ],
   },
   {
@@ -150,22 +163,28 @@ export type RoadmapItem = {
 
 export const nextUp: Array<RoadmapItem> = [
   {
+    title: 'Dish replacement, finished',
+    status: 'in_progress',
+    horizon: 'now',
+    body: 'Undo the last dish change and put a favorite into a plan meal. Editing a saved plan comes after.',
+  },
+  {
     title: 'Reliability before the beta',
     status: 'in_progress',
     horizon: 'now',
-    body: 'Error monitoring, backups, restore checks and account deletion.',
+    body: 'Account deletion is done. Error monitoring, uptime checks, backups with a restore drill and checks on Android are still ahead.',
   },
   {
     title: 'What I have at home',
     status: 'next',
     horizon: 'next',
-    body: 'Enter the foods you have, and the shopping list subtracts them. No constant fridge tracking.',
+    body: 'Enter the foods you have, and the plan and the shopping list use them. No constant fridge tracking.',
   },
   {
-    title: 'Plans Changed',
+    title: 'AI photo and text input',
     status: 'next',
     horizon: 'next',
-    body: 'Ate outside the plan? Adjust portions, pick from 3 alternatives or keep it as is. Only that person changes, after you confirm.',
+    body: 'A fridge photo or a short note becomes a food list you confirm. You can always enter foods by hand.',
   },
   {
     title: 'Ingredient swap',
@@ -174,10 +193,16 @@ export const nextUp: Array<RoadmapItem> = [
     body: 'Chicken instead of fish, found among reviewed recipes rather than edited into one.',
   },
   {
-    title: 'AI photo and plain-text requests',
+    title: 'Plans Changed',
+    status: 'next',
+    horizon: 'next',
+    body: 'Ate outside the plan? Adjust portions, pick from 3 alternatives or keep it as is. Only that person changes, after you confirm.',
+  },
+  {
+    title: 'Plain-text requests',
     status: 'next',
     horizon: 'later',
-    body: 'A fridge photo becomes a food list you confirm. A plain request becomes menu filters, which also work without AI.',
+    body: 'Ask for something quick without dairy, then preview and confirm the change. The same filters work without AI.',
   },
   {
     title: 'Subscriptions',
