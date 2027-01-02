@@ -13,13 +13,9 @@ Source: KitchenSaver catalog step pictures, release of Dec 27, 2026 (`step-pictu
 | `teriyaki-salmon-step-6.webp` | `teriyaki-salmon-sheet-pan-flake`     | Teriyaki Salmon Rice Bowls, step s6 | `847dcb45013142a7` |
 | `teriyaki-salmon-step-7.webp` | `stage-teriyaki-salmon-rice-bowls-s7` | Teriyaki Salmon Rice Bowls, step s7 | `e32d1b2e731fb9de` |
 
-## Dish photos (`assets/dishes/`)
+## Portions (`assets/dishes/teriyaki-salmon-two-portions.webp`)
 
-Source: KitchenSaver catalog dish photos in the app's Cloudflare R2 bucket, downloaded on Dec 30, 2026. The app shows the same photo on the recipe screen. 288 × 288, WebP, the only size stored in R2.
-
-| File                              | R2 object                                                                                                                    |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `teriyaki-salmon-rice-bowls.webp` | `catalog/v1/recipes/teriyaki-salmon-rice-bowls/2/38ab63a58218b785e5f3aa2316027e5129ca3d2d0fe30521e335d5796bcf3fa7-288.webp` |
+Teriyaki Salmon Rice Bowls in two portion sizes, a larger and a smaller bowl. An AI-generated illustration made by the founder for the site on Jan 2, 2027, not a photo of a cooked catalog recipe. It shows the catalog recipe's foods: salmon with teriyaki glaze and sesame, white rice and broccoli. 1536 × 1024, WebP. SHA-256 `298bd3f80fc234f5` (first 16). Decision of the founder (Jan 2, 2027).
 
 ## Hero (`assets/dishes/mediterranean-chicken-feast.webp`)
 

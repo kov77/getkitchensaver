@@ -58,24 +58,24 @@ export const howItWorks = {
 }
 
 export const portionExample = {
-  eyebrow: 'Real engine output',
-  title: 'One dish, everyone’s portion.',
-  lead: 'The engine cooks one recipe for the table and sizes each portion to that person’s goal for the meal. Nobody weighs or recalculates anything.',
+  eyebrow: 'A real example',
+  title: 'Cook once. Serve everyone differently.',
+  lead: 'One recipe for the whole table. KitchenSaver sizes each portion to that person’s goal for the meal, so nobody weighs or recalculates anything, and each person’s allergy rules still apply.',
   photo: {
-    file: 'teriyaki-salmon-rice-bowls.webp',
-    alt: 'Teriyaki Salmon Rice Bowls: a glazed salmon fillet with sesame seeds on white rice, next to roasted broccoli.',
+    file: 'teriyaki-salmon-two-portions.webp',
+    alt: 'Teriyaki Salmon Rice Bowls in two portion sizes: a larger bowl and a smaller bowl of glazed salmon with sesame seeds, white rice and roasted broccoli.',
   },
-  servingsLabel: 'servings to cook',
-  minutesLabel: 'min in total',
-  mealTargetLabel: 'meal target',
+  cookedOnceLabel: 'cooked once,',
+  servingsLabel: 'servings',
+  minutesLabel: 'min',
   portionLabel: 'portion',
+  ofLabel: 'of',
+  kcalTargetLabel: 'kcal meal target',
   allergiesLabel: 'Allergy',
   neverIncludeLabel: 'Never include',
   noAllergiesLabel: 'No allergies',
-  ingredientsTitle: 'Cooked once, for everyone',
-  dayTitle: 'Planned for the day',
-  dayGoalLabel: 'of the daily goal',
-  caption: 'Real engine output for Teriyaki Salmon Rice Bowls, Dec 30, 2026.',
+  caption:
+    'Numbers are the app’s real result for Teriyaki Salmon Rice Bowls, Dec 30, 2026. The photo shows the same dish in two portion sizes.',
   screen: 'portions',
 } as const
 
