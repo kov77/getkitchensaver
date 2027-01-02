@@ -2,7 +2,7 @@ export const site = {
   name: 'KitchenSaver',
   url: 'https://getkitchensaver.com',
   domain: 'getkitchensaver.com',
-  tagline: 'One kitchen. Everyone’s taste.',
+  tagline: 'One kitchen. Everyone at the table.',
   description:
     'A family meal planner: one plan and one cooking session for the whole household, with a portion for each person, their own calorie goal and allergy rules.',
   contactEmail: 'maksymkoval6167@gmail.com',

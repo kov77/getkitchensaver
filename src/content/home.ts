@@ -3,17 +3,22 @@ import type { ScreenKey } from './screens'
 export type FeatureStatus = 'built' | 'in_progress' | 'next'
 
 export const hero = {
-  title: 'One kitchen. Everyone’s taste.',
-  titleLines: ['One kitchen.', 'Everyone’s taste.'],
-  subtitle: 'Plan meals around the people you cook for.',
+  title: 'One kitchen. Everyone at the table.',
+  titleLines: ['One kitchen.', 'Everyone at the table.'],
+  subtitle:
+    'One meal plan for the whole family, with the right portion for each person.',
   primaryCta: 'Join the waitlist',
   secondaryCta: 'See how it works',
   highlights: [
-    { icon: 'people', label: 'One plan, own portions' },
-    { icon: 'shield', label: 'Allergies never relaxed' },
-    { icon: 'scale', label: 'No AI guesswork in the math' },
+    { icon: 'people', label: 'One plan, a portion for each person' },
+    { icon: 'shield', label: 'Allergy rules always applied' },
+    { icon: 'check', label: 'A picture for every step' },
   ],
   phoneScreen: 'plan-week',
+  photo: {
+    file: 'mediterranean-chicken-feast.webp',
+    alt: 'A sunny family table: a platter of roasted herb chicken with lemons, tomatoes and olives, a Greek salad, a grain salad and bread.',
+  },
 } as const
 
 export const howItWorks = {

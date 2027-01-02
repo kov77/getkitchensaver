@@ -8,7 +8,7 @@ export const header = {
 } as const
 
 export const footer = {
-  tagline: 'One kitchen. Different goals. Smart meals.',
+  tagline: 'One kitchen. Everyone at the table.',
   columns: [
     {
       title: 'Product',

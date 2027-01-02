@@ -21,6 +21,6 @@ Source: KitchenSaver catalog dish photos in the app's Cloudflare R2 bucket, down
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `teriyaki-salmon-rice-bowls.webp` | `catalog/v1/recipes/teriyaki-salmon-rice-bowls/2/38ab63a58218b785e5f3aa2316027e5129ca3d2d0fe30521e335d5796bcf3fa7-288.webp` |
 
-## Hero
+## Hero (`assets/dishes/mediterranean-chicken-feast.webp`)
 
-No photo. The first screen shows the app on a phone (decision of Dec 30, 2026).
+A Mediterranean family dinner: roasted herb chicken with lemons, tomatoes and olives, a Greek salad, a grain salad and bread. An AI-generated illustration made by the founder for the site on Jan 2, 2027, not a photo of a catalog recipe. 1536 × 1024, converted from PNG to WebP. SHA-256 `8365fd832c120f99` (first 16). Decision of the founder (Jan 2, 2027).
