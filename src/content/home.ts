@@ -35,7 +35,7 @@ export const howItWorks = {
     {
       icon: 'calendar',
       title: 'Pick a menu',
-      body: 'Choose 1, 3 or 7 days, the meals you need and how long you can cook. Then compare Balanced, More variety and Shared ingredients.',
+      body: 'Choose 1, 3 or 7 days and how long you can cook. Pick the menu that suits your week.',
       screen: 'choose-menu',
     },
     {
