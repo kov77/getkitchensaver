@@ -8,10 +8,20 @@ type Props = {
   file: string
   alt: string
   sizes: string
+  widths?: Array<number>
+  priority?: boolean
   class?: string
 }
 
-const { folder, file, alt, sizes, class: className } = Astro.props
+const {
+  folder,
+  file,
+  alt,
+  sizes,
+  widths: candidateWidths = [240, 360, 480],
+  priority = false,
+  class: className,
+} = Astro.props
 
 const files = import.meta.glob<ImageMetadata>('/assets/{steps,dishes}/*.webp', {
   eager: true,
@@ -20,7 +30,7 @@ const files = import.meta.glob<ImageMetadata>('/assets/{steps,dishes}/*.webp', {
 
 const image = files[`/assets/${folder}/${file}`]
 const widths = image
-  ? [240, 360, 480].filter((width) => width < image.width).concat(image.width)
+  ? candidateWidths.filter((width) => width < image.width).concat(image.width)
   : []
 ---
 
@@ -33,8 +43,9 @@ const widths = image
     sizes={sizes}
     formats={['avif']}
     fallbackFormat="webp"
-    loading="lazy"
-    decoding="async"
+    priority={priority}
+    loading={priority ? undefined : 'lazy'}
+    decoding={priority ? undefined : 'async'}
   />
 ) : (
   <PhotoPlaceholder class={className} name={file} label={alt} />

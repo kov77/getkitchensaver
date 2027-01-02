@@ -1,0 +1,455 @@
+---
+import Icon from '~/components/ui/Icon.astro'
+import PhoneFrame from '~/components/ui/PhoneFrame.astro'
+import SectionHeading from '~/components/ui/SectionHeading.astro'
+import StatusBadge from '~/components/ui/StatusBadge.astro'
+import { scenarios, type ScenarioCard } from '~/content/home'
+
+const { swap, cook } = scenarios
+const cards: ReadonlyArray<ScenarioCard> = scenarios.cards
+---
+
+<section
+  class="scenarios section"
+  id="features"
+  aria-labelledby="scenarios-title"
+>
+  <div class="container">
+    <SectionHeading
+      id="scenarios-title"
+      eyebrow={scenarios.eyebrow}
+      title={scenarios.title}
+      lead={scenarios.lead}
+    />
+    <div class="scenarios__grid">
+      <article
+        class="swap"
+        id={swap.id}
+        aria-labelledby={`${swap.id}-title`}
+        data-reveal
+      >
+        <div class="swap__intro">
+          <h3 id={`${swap.id}-title`}>{swap.title}</h3>
+          <p>{swap.body}</p>
+        </div>
+        <fieldset class="swap__switch">
+          <legend class="visually-hidden">{swap.switchLabel}</legend>
+          {swap.options.map((option, index) => (
+            <label class="swap__choice">
+              <input
+                class="visually-hidden"
+                type="radio"
+                name="swap-scope"
+                value={option.key}
+                checked={index === 0}
+              />
+              <span>{option.label}</span>
+            </label>
+          ))}
+        </fieldset>
+        <div class="swap__texts">
+          {swap.options.map((option) => (
+            <p class:list={['swap__text', `swap__item--${option.key}`]}>
+              {option.text}
+            </p>
+          ))}
+        </div>
+        <p class="swap__note">
+          <Icon name="check" size={18} />
+          {swap.note}
+        </p>
+        <div class="swap__phones">
+          {swap.options.map((option) => (
+            <PhoneFrame
+              class:list={['swap__phone', `swap__item--${option.key}`]}
+              screen={option.screen}
+              sizes="(min-width: 68rem) 256px, 208px"
+            />
+          ))}
+        </div>
+      </article>
+      {cards.map((card) => (
+        <article
+          class:list={[
+            'scenario',
+            `scenario--${card.id}`,
+            { 'scenario--upcoming': card.status !== 'built' },
+          ]}
+          id={card.id}
+          aria-labelledby={`${card.id}-title`}
+          data-reveal
+        >
+          <div class="scenario__text">
+            {card.status !== 'built' && <StatusBadge status={card.status} />}
+            <h3 id={`${card.id}-title`}>{card.title}</h3>
+            <p>{card.body}</p>
+            {card.upcoming && (
+              <p class="scenario__upcoming">
+                <StatusBadge status={card.upcoming.status} />
+                <span>{card.upcoming.text}</span>
+              </p>
+            )}
+          </div>
+          {card.screen && (
+            <div
+              class:list={[
+                'scenario__visual',
+                `scenario__visual--${card.crop ?? 'top'}`,
+              ]}
+            >
+              <PhoneFrame
+                class="scenario__phone"
+                screen={card.screen}
+                sizes="(min-width: 68rem) 224px, 208px"
+              />
+            </div>
+          )}
+          {card.options && (
+            <div class="scenario__options">
+              <p class="scenario__options-title">{card.options.title}</p>
+              <ul>
+                {card.options.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <p class="scenario__options-note">{card.options.note}</p>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+    <p class="scenarios__cook" data-reveal>
+      <strong>{cook.title}</strong>
+      <span>{cook.text}</span>
+      <a href={cook.href}>{cook.linkLabel}</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .scenarios__grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .scenarios h3 {
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+  }
+
+  .swap {
+    display: grid;
+    grid-template-areas:
+      'intro'
+      'switch'
+      'phones'
+      'texts'
+      'note';
+    gap: var(--space-5);
+    padding: var(--space-6) var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--surface-brand);
+    color: var(--text-on-brand);
+  }
+
+  .swap h3 {
+    color: var(--color-cream-50);
+    font-size: var(--text-2xl);
+  }
+
+  .swap__intro {
+    display: grid;
+    grid-area: intro;
+    gap: var(--space-3);
+    max-width: 34rem;
+  }
+
+  .swap__intro p {
+    font-size: var(--text-lg);
+  }
+
+  .swap__switch {
+    display: grid;
+    grid-area: switch;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-1);
+    justify-self: start;
+    width: min(100%, 26rem);
+    margin: 0;
+    padding: var(--space-1);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: rgb(0 0 0 / 22%);
+  }
+
+  .swap__choice {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-1);
+    border-radius: var(--radius-pill);
+    color: var(--text-on-brand);
+    font-size: clamp(0.8125rem, 0.6rem + 1vw, 0.9375rem);
+    white-space: nowrap;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .swap__choice:hover {
+    background: rgb(255 255 255 / 10%);
+  }
+
+  .swap__choice:has(:checked) {
+    background: var(--color-cream-200);
+    color: var(--color-olive-900);
+  }
+
+  .swap__choice:has(:focus-visible) {
+    outline: 3px solid var(--focus-ring-on-brand);
+    outline-offset: 2px;
+  }
+
+  .swap__texts {
+    display: grid;
+    grid-area: texts;
+    max-width: 30rem;
+  }
+
+  .swap__note {
+    display: flex;
+    grid-area: note;
+    align-items: flex-start;
+    gap: var(--space-3);
+    max-width: 30rem;
+    padding-top: var(--space-4);
+    border-top: 1px solid rgb(248 236 214 / 24%);
+    font-size: var(--text-sm);
+  }
+
+  .swap__note :global(svg) {
+    flex: none;
+    margin-top: 0.15rem;
+  }
+
+  .swap__phones {
+    display: grid;
+    grid-area: phones;
+    justify-items: center;
+  }
+
+  .swap__phones :global(.swap__phone) {
+    --phone-width: 13rem;
+  }
+
+  .swap__texts > :not(:first-child),
+  .swap__phones > :global(:not(:first-child)) {
+    display: none;
+  }
+
+  @supports selector(:has(*)) {
+    .swap__texts > :not(:first-child),
+    .swap__phones > :global(:not(:first-child)) {
+      display: block;
+    }
+
+    .swap__texts > *,
+    .swap__phones > :global(*) {
+      grid-area: 1 / 1;
+      visibility: hidden;
+    }
+
+    .swap:has([value='dish']:checked) :global(.swap__item--dish),
+    .swap:has([value='day']:checked) :global(.swap__item--day),
+    .swap:has([value='plan']:checked) :global(.swap__item--plan) {
+      visibility: visible;
+    }
+  }
+
+  .scenario {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--space-5);
+    padding: var(--space-6) var(--space-5) 0;
+    border-radius: var(--radius-lg);
+    background: var(--surface-muted);
+    overflow: hidden;
+  }
+
+  .scenario__text {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-3);
+  }
+
+  .scenario__upcoming {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .scenario__visual {
+    position: relative;
+    min-height: 17rem;
+    margin-inline: calc(var(--space-5) * -1);
+    overflow: hidden;
+    background: radial-gradient(
+      circle at 50% 100%,
+      var(--color-cream-200) 0 58%,
+      transparent 58.5%
+    );
+  }
+
+  .scenario__visual :global(.scenario__phone) {
+    --phone-width: 13rem;
+    position: absolute;
+    top: var(--space-2);
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .scenario__visual--bottom {
+    mask-image: linear-gradient(to bottom, transparent, #000 4rem);
+  }
+
+  .scenario__visual--bottom :global(.scenario__phone) {
+    top: auto;
+    bottom: -1.5rem;
+  }
+
+  .scenario--upcoming {
+    padding-bottom: var(--space-6);
+    border: 1.5px dashed var(--color-olive-500);
+    background: var(--surface-raised);
+  }
+
+  .scenario__options {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+  }
+
+  .scenario__options-title {
+    color: var(--text-heading);
+    font-weight: 700;
+  }
+
+  .scenario__options ul {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .scenario__options li {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--color-cream-100);
+    color: var(--text-heading);
+    font-weight: 500;
+  }
+
+  .scenario__options-note {
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+  }
+
+  .scenarios__cook {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-3);
+    margin-top: var(--space-7);
+    text-align: center;
+  }
+
+  .scenarios__cook strong {
+    color: var(--text-heading);
+    font-family: var(--font-heading);
+    font-variation-settings: var(--font-soft);
+    font-size: var(--text-lg);
+  }
+
+  .scenarios__cook a {
+    color: var(--color-olive-800);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (min-width: 48rem) {
+    .scenarios__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .scenario {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+
+    .swap {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto auto auto 1fr;
+      grid-template-areas:
+        'intro phones'
+        'switch phones'
+        'texts phones'
+        'note phones';
+      align-items: start;
+      gap: var(--space-5) var(--space-7);
+      padding: var(--space-7);
+    }
+
+    .swap__note {
+      align-self: end;
+    }
+
+    .scenario {
+      padding: var(--space-6) var(--space-6) 0;
+    }
+
+    .scenario--upcoming {
+      padding-bottom: var(--space-6);
+    }
+
+    .scenario__visual {
+      margin-inline: calc(var(--space-6) * -1);
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .scenarios__grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .swap {
+      grid-column: span 4;
+      grid-row: span 2;
+      padding: var(--space-7);
+    }
+
+    .swap__phones :global(.swap__phone) {
+      --phone-width: clamp(13rem, 17vw, 16rem);
+    }
+
+    .scenario {
+      grid-column: span 2;
+    }
+
+    .scenario__visual {
+      min-height: 22rem;
+    }
+
+    .scenario__visual :global(.scenario__phone) {
+      --phone-width: 14rem;
+    }
+  }
+</style>

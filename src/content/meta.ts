@@ -16,7 +16,7 @@ export const pageMeta = {
       'Built in the open. KitchenSaver Cook Mode step screen, December 2026 development build',
   },
   about: {
-    title: 'About KitchenSaver · One kitchen, everyone’s taste',
+    title: 'About KitchenSaver · One kitchen, everyone at the table',
     description:
       'Why we are building KitchenSaver, a meal planner for households with different goals and allergies, and the principles behind it.',
     path: '/about',

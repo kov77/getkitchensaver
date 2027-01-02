@@ -69,7 +69,7 @@ export const rulesBlock = {
     items: ['Food ratings from 1 to 5', 'Favorites', 'Not for me'],
   },
   testNote:
-    'On every code change, automated property-based tests check one rule on random households: a person with an allergy to X never gets X in a plan.',
+    'On every code change, automated tests try one rule on many random households: a person with an allergy to X never gets X in a plan.',
   limitsTitle: 'What we cannot promise',
   limits:
     'KitchenSaver is not a medical service and cannot guarantee that a meal is free of allergens. Recipes and labels change, so always check product labels. Guests are added as simple extra portions, without allergy checks, and the app says so.',
@@ -124,7 +124,7 @@ export const guides = {
         id: 'couples-portions',
         eyebrow: 'One recipe',
         title: 'Cook once, split by goal.',
-        body: 'When you create a plan, you choose who is eating. Each dish is cooked once, and the engine works out a portion for each of you, like a 1× portion and a 0.75× portion, with calories, protein, fat and carbs for each.',
+        body: 'When you create a plan, you choose who is eating. Each dish is cooked once, and KitchenSaver works out a portion for each of you, like a 1× portion and a 0.75× portion, with calories, protein, fat and carbs for each.',
         screens: ['create-who', 'portions'],
       },
       {
@@ -242,7 +242,7 @@ export const guides = {
     ],
     roadmap: {
       title: 'Built today, coming next.',
-      lead: 'The safety rules are part of the engine, not an add-on. Here is what works now and what is planned.',
+      lead: 'The safety rules are built into how every plan is made, not added on top. Here is what works now and what is planned.',
       entries: [
         {
           label: 'Allergies and never-include foods as hard rules',

@@ -29,7 +29,7 @@ export const aboutPage = {
     {
       icon: 'scale',
       title: 'Real data, real math.',
-      body: 'Nutrition from USDA FoodData Central, exact decimal numbers and a deterministic engine. AI only helps with input.',
+      body: 'Nutrition from USDA FoodData Central and exact numbers from plain, tested code. AI only helps with input.',
     },
   ],
   founderTitle: 'A note from the founder',

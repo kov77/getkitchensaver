@@ -37,8 +37,3 @@ export type EngineExample = {
 }
 
 export const engineExample: EngineExample = rawExample
-
-export const dayTotals = [
-  { name: 'Alex', ...engineExample.day.alex },
-  { name: 'Jamie', ...engineExample.day.jamie },
-]

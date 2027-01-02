@@ -60,15 +60,23 @@ const layoutHeadlineAt = (headline: OgHeadline, size: number) => {
   const block =
     typeof headline === 'string'
       ? wrapText(headline, style, textWidth)
-      : fixedLines(headline, style)
+      : fixedLines(
+          headline.flatMap((line) => wrapText(line, style, textWidth).lines),
+          style,
+        )
   return { style, block }
 }
 
-const layoutHeadline = (headline: OgHeadline) =>
-  headlineSizes
-    .map((size) => layoutHeadlineAt(headline, size))
-    .find((layout) => layout.block.lines.length <= maxHeadlineLines) ??
-  layoutHeadlineAt(headline, smallestHeadlineSize)
+const layoutHeadline = (headline: OgHeadline) => {
+  const layouts = headlineSizes.map((size) => layoutHeadlineAt(headline, size))
+  const intendedLines =
+    typeof headline === 'string' ? maxHeadlineLines : headline.length
+  return (
+    layouts.find((layout) => layout.block.lines.length <= intendedLines) ??
+    layouts.find((layout) => layout.block.lines.length <= maxHeadlineLines) ??
+    layoutHeadlineAt(headline, smallestHeadlineSize)
+  )
+}
 
 const panelSvg = (headline: OgHeadline) => {
   const { style: fittedStyle, block: headlineBlock } = layoutHeadline(headline)

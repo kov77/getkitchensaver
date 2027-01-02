@@ -55,7 +55,7 @@ export const faq = {
       id: 'data',
       question: 'How is my data protected?',
       answer:
-        'Data is separated by account, and the server checks who owns it on every request. Account deletion is being built before the beta. The privacy page will have the full details.',
+        'Data is separated by account, and the server checks who owns it on every request. You can delete your account, with its sign-in, from the account screen. The privacy page will have the full details.',
     },
   ],
 } as const satisfies {

@@ -1,13 +1,24 @@
 ---
+import type { ImageMetadata } from 'astro'
+import CatalogPhoto from '~/components/ui/CatalogPhoto.astro'
 import Icon from '~/components/ui/Icon.astro'
 import OliveSprig from '~/components/ui/OliveSprig.astro'
 import PhoneFrame from '~/components/ui/PhoneFrame.astro'
 import PillButton from '~/components/ui/PillButton.astro'
 import { hero } from '~/content/home'
 import { waitlistHref } from '~/content/layout'
+
+const dishFiles = import.meta.glob<ImageMetadata>('/assets/dishes/*.webp', {
+  eager: true,
+  import: 'default',
+})
+const hasPhoto = `/assets/dishes/${hero.photo.file}` in dishFiles
 ---
 
-<section class="hero" aria-labelledby="hero-title">
+<section
+  class:list={['hero', { 'hero--photo': hasPhoto }]}
+  aria-labelledby="hero-title"
+>
   <div class="hero__panel">
     <svg
       class="hero__curve"
@@ -55,11 +66,22 @@ import { waitlistHref } from '~/content/layout'
     </div>
   </div>
   <div class="hero__media">
+    {hasPhoto && (
+      <CatalogPhoto
+        class="hero__photo"
+        folder="dishes"
+        file={hero.photo.file}
+        alt={hero.photo.alt}
+        sizes="(min-width: 60rem) 55vw, 100vw"
+        widths={[480, 800, 1200, 1600]}
+        priority
+      />
+    )}
     <PhoneFrame
       class="hero__phone"
       screen={hero.phoneScreen}
       sizes="(min-width: 60rem) 260px, 200px"
-      priority
+      priority={!hasPhoto}
     />
   </div>
 </section>
@@ -208,6 +230,37 @@ import { waitlistHref } from '~/content/layout'
     animation: phone-rise var(--duration-slow) var(--ease-out) 120ms both;
   }
 
+  .hero--photo .hero__panel {
+    z-index: 1;
+  }
+
+  .hero--photo .hero__media {
+    display: grid;
+    justify-items: end;
+    margin-top: calc(var(--radius-lg) * -1);
+    padding: calc(var(--space-6) + var(--radius-lg)) var(--container-padding)
+      var(--space-6);
+    background: none;
+  }
+
+  .hero--photo .hero__media :global(picture) {
+    display: contents;
+  }
+
+  .hero--photo .hero__media :global(.hero__photo) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 22% 50%;
+  }
+
+  .hero--photo .hero__media :global(.hero__phone) {
+    --phone-width: clamp(9rem, 34vw, 13rem);
+  }
+
   @keyframes phone-rise {
     from {
       opacity: 0;
@@ -273,6 +326,28 @@ import { waitlistHref } from '~/content/layout'
 
     .hero__media :global(.hero__phone) {
       --phone-width: clamp(13rem, 16vw, 15.5rem);
+    }
+
+    .hero--photo .hero__media {
+      inset: 0 0 0 45%;
+      margin-top: 0;
+      padding: 0;
+      background: none;
+    }
+
+    .hero--photo .hero__media :global(.hero__photo) {
+      object-position: 50% 50%;
+    }
+
+    .hero--photo .hero__media :global(.hero__phone) {
+      --phone-width: clamp(12rem, 15vw, 15rem);
+      position: absolute;
+      right: max(
+        var(--container-padding),
+        calc((100vw - var(--container-width)) / 2)
+      );
+      bottom: clamp(2rem, 6vh, 4rem);
+      margin: 0;
     }
   }
 </style>

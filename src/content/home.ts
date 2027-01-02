@@ -3,17 +3,22 @@ import type { ScreenKey } from './screens'
 export type FeatureStatus = 'built' | 'in_progress' | 'next'
 
 export const hero = {
-  title: 'One kitchen. Everyone’s taste.',
-  titleLines: ['One kitchen.', 'Everyone’s taste.'],
-  subtitle: 'Plan meals around the people you cook for.',
+  title: 'One kitchen. Everyone at the table.',
+  titleLines: ['One kitchen.', 'Everyone at the table.'],
+  subtitle:
+    'One meal plan for the whole family, with the right portion for each person.',
   primaryCta: 'Join the waitlist',
   secondaryCta: 'See how it works',
   highlights: [
-    { icon: 'people', label: 'One plan, own portions' },
-    { icon: 'shield', label: 'Allergies never relaxed' },
-    { icon: 'scale', label: 'No AI guesswork in the math' },
+    { icon: 'people', label: 'One plan, a portion for each person' },
+    { icon: 'shield', label: 'Allergy rules always applied' },
+    { icon: 'check', label: 'A picture for every step' },
   ],
   phoneScreen: 'plan-week',
+  photo: {
+    file: 'mediterranean-chicken-feast.webp',
+    alt: 'A sunny family table: a platter of roasted herb chicken with lemons, tomatoes and olives, a Greek salad, a grain salad and bread.',
+  },
 } as const
 
 export const howItWorks = {
@@ -30,7 +35,7 @@ export const howItWorks = {
     {
       icon: 'calendar',
       title: 'Pick a menu',
-      body: 'Choose 1, 3 or 7 days, the meals you need and how long you can cook. Then compare Balanced, More variety and Shared ingredients.',
+      body: 'Choose 1, 3 or 7 days and how long you can cook. Pick the menu that suits your week.',
       screen: 'choose-menu',
     },
     {
@@ -53,95 +58,105 @@ export const howItWorks = {
 }
 
 export const portionExample = {
-  eyebrow: 'Real engine output',
-  title: 'One dish, everyone’s portion.',
-  lead: 'The engine cooks one recipe for the table and sizes each portion to that person’s goal for the meal. Nobody weighs or recalculates anything.',
+  eyebrow: 'A real example',
+  title: 'Cook once. Serve everyone differently.',
+  lead: 'One recipe for the whole table. KitchenSaver sizes each portion to that person’s goal for the meal, so nobody weighs or recalculates anything, and each person’s allergy rules still apply.',
   photo: {
-    file: 'teriyaki-salmon-rice-bowls.webp',
-    alt: 'Teriyaki Salmon Rice Bowls: a glazed salmon fillet with sesame seeds on white rice, next to roasted broccoli.',
+    file: 'teriyaki-salmon-two-portions.webp',
+    alt: 'Teriyaki Salmon Rice Bowls in two portion sizes: a larger bowl and a smaller bowl of glazed salmon with sesame seeds, white rice and roasted broccoli.',
   },
-  servingsLabel: 'servings to cook',
-  minutesLabel: 'min in total',
-  mealTargetLabel: 'meal target',
+  cookedOnceLabel: 'cooked once,',
+  servingsLabel: 'servings',
+  minutesLabel: 'min',
   portionLabel: 'portion',
+  ofLabel: 'of',
+  kcalTargetLabel: 'kcal meal target',
   allergiesLabel: 'Allergy',
   neverIncludeLabel: 'Never include',
   noAllergiesLabel: 'No allergies',
-  ingredientsTitle: 'Cooked once, for everyone',
-  dayTitle: 'Planned for the day',
-  dayGoalLabel: 'of the daily goal',
-  caption: 'Real engine output for Teriyaki Salmon Rice Bowls, Dec 30, 2026.',
+  caption:
+    'Numbers are the app’s real result for Teriyaki Salmon Rice Bowls, Dec 30, 2026. The photo shows the same dish in two portion sizes.',
   screen: 'portions',
 } as const
 
-export type Feature = {
+export type ScenarioCard = {
   id: string
-  eyebrow: string
   title: string
   body: string
   status: FeatureStatus
-  screens: ReadonlyArray<ScreenKey>
-  upcoming?: {
-    title: string
-    options: ReadonlyArray<string>
-    note: string
-  }
+  screen?: ScreenKey
+  crop?: 'top' | 'bottom'
+  upcoming?: { status: FeatureStatus; text: string }
+  options?: { title: string; items: ReadonlyArray<string>; note: string }
 }
 
-export const features = {
-  eyebrow: 'Why KitchenSaver',
-  title: 'Built for real households.',
-  items: [
+export const scenarios = {
+  eyebrow: 'Real life',
+  title: 'Made for the way families really eat.',
+  lead: 'Plans change, tastes differ and there is always something left in the fridge. Here is how KitchenSaver handles the everyday moments, and what is still on the way.',
+  swap: {
+    id: 'changed-your-mind',
+    title: 'Changed your mind?',
+    body: 'Swap one dish, a whole day or the entire plan. Each new dish is shown next to the one it replaces, and nothing changes until you confirm.',
+    status: 'built',
+    switchLabel: 'What to change',
+    options: [
+      {
+        key: 'dish',
+        label: 'One dish',
+        text: 'Open Other dishes to see alternatives that fit. Show other dishes brings more, with no repeats.',
+        screen: 'other-dishes',
+      },
+      {
+        key: 'day',
+        label: 'One day',
+        text: 'Each new dish is listed next to the one it replaces, so you can check the day before you apply it.',
+        screen: 'replace-day',
+      },
+      {
+        key: 'plan',
+        label: 'Whole plan',
+        text: 'Refresh every meal at once. Dishes marked Keep when replacing stay where they are.',
+        screen: 'replace-week',
+      },
+    ],
+    note: 'Portions, calories for the day and the shopping list update right after you confirm.',
+  },
+  cards: [
     {
-      id: 'one-plan',
-      eyebrow: 'Whole household',
-      title: 'Cook once. Serve everyone their portion.',
-      body: 'Many planners make a separate plan per person or leave you dividing grams by hand. KitchenSaver keeps one menu for the table and sizes each portion to that person’s own calorie goal.',
+      id: 'household',
+      title: 'One household. Different needs.',
+      body: 'Each person keeps their own calorie goal, allergies, never-include foods and food ratings. Allergies are strict rules in every plan. Ratings and Favorites only decide what comes first.',
       status: 'built',
-      screens: ['people', 'portions'],
-    },
-    {
-      id: 'safety',
-      eyebrow: 'Safety first',
-      title: 'Keep allergies as hard rules.',
-      body: 'Allergies and never-include foods are strict limits, never traded for variety. If an ingredient’s makeup is unknown, we count it as a risk. Where allergens depend on the brand, you confirm the label.',
-      status: 'built',
-      screens: ['person', 'labels'],
-    },
-    {
-      id: 'tastes',
-      eyebrow: 'Your tastes',
-      title: 'Let preferences guide, not block.',
-      body: 'Rate foods from 1 to 5, save Favorites and mark dishes Not for me. These soft rules decide what the engine picks first, without shrinking the menu the way allergies do.',
-      status: 'built',
-      screens: ['favorites', 'plan-marks'],
+      screen: 'person',
     },
     {
       id: 'shopping',
-      eyebrow: 'Smart shopping',
-      title: 'Shop only for what’s missing.',
-      body: 'One list for the whole plan, sorted like the store. See which dishes need each item, mark what you already have, enter how much is at home and buy only the rest.',
+      title: 'Shopping made simpler.',
+      body: 'One list for the whole plan, sorted by store section. Tap an item to see which meals need it, then mark it bought or leave it out.',
       status: 'built',
-      screens: ['shopping-item', 'have-amount'],
+      screen: 'shopping-item',
     },
     {
-      id: 'calm',
-      eyebrow: 'Calm by design',
-      title: 'Plan ahead. Skip the daily logging.',
-      body: 'A plan counts as planned, not eaten, so there is nothing to tick off after every meal. No streaks and no guilt, just the few screens people actually use.',
+      id: 'use-what-you-have',
+      title: 'Use what you already have.',
+      body: 'Tap I have enough, or enter how much is already at home. Only what is missing stays on the list.',
       status: 'built',
-      screens: ['day-calories'],
+      screen: 'have-amount',
+      crop: 'bottom',
+      upcoming: {
+        status: 'next',
+        text: 'Plans built around what is already in your kitchen.',
+      },
     },
     {
       id: 'plans-changed',
-      eyebrow: 'Life happens',
-      title: 'Adapt the rest of the day.',
-      body: 'Had a snack or dinner out? KitchenSaver will suggest how to adjust the rest of the day. Only the person it affects changes, and only after you confirm.',
+      title: 'Life doesn’t always follow a plan.',
+      body: 'Had lunch out or an extra snack? KitchenSaver will suggest how to adjust the rest of the day, just for that person and only after you confirm.',
       status: 'next',
-      screens: [],
-      upcoming: {
+      options: {
         title: 'When plans change, you choose:',
-        options: [
+        items: [
           'Adjust the remaining portions',
           'Pick from three alternatives',
           'Keep the plan as it is',
@@ -150,210 +165,136 @@ export const features = {
       },
     },
   ],
-} as const satisfies {
-  eyebrow: string
-  title: string
-  items: ReadonlyArray<Feature>
-}
-
-export const planControl = {
-  eyebrow: 'Easy control',
-  title: 'Change anything in two taps.',
-  lead: 'Swap one dish, a whole day or the full plan. You see every change before it happens, and nothing changes until you confirm.',
-  optionsLabel: 'Ways to change a plan',
-  options: [
-    {
-      title: 'One dish',
-      body: 'Other dishes shows suitable alternatives. Show other dishes brings the next ones, with no repeats.',
-      screen: 'other-dishes',
-    },
-    {
-      title: 'One day',
-      body: 'Every swap is listed as one dish instead of another before you apply it.',
-      screen: 'replace-day',
-    },
-    {
-      title: 'The whole plan',
-      body: 'Refresh every meal at once. Dishes marked Keep when replacing stay where they are.',
-      screen: 'replace-week',
-    },
-  ],
-  notes: [
-    'Portions, calories for the day and the shopping list update right after you confirm.',
-    'Plans for 1, 3 or 7 days, with up to 15, 30 or 45 minutes per dish.',
-    'If no recipe fits a meal, the slot stays empty and we explain why. Allergies and never-include items are never relaxed.',
-  ],
+  cook: {
+    title: 'Cook with confidence.',
+    text: 'Every step comes with its own picture.',
+    linkLabel: 'See Cook Mode',
+    href: '#cook-mode',
+  },
 } as const satisfies {
   eyebrow: string
   title: string
   lead: string
-  optionsLabel: string
-  options: ReadonlyArray<{ title: string; body: string; screen: ScreenKey }>
-  notes: ReadonlyArray<string>
+  swap: {
+    id: string
+    title: string
+    body: string
+    status: FeatureStatus
+    switchLabel: string
+    options: ReadonlyArray<{
+      key: string
+      label: string
+      text: string
+      screen: ScreenKey
+    }>
+    note: string
+  }
+  cards: ReadonlyArray<ScenarioCard>
+  cook: { title: string; text: string; linkLabel: string; href: string }
 }
 
 export const cookMode = {
   eyebrow: 'Cook Mode',
-  title: 'Cook step by step, with a picture for every step.',
-  body: 'One shared recipe, with each person’s portion listed separately. Every step has its own illustration, and each match was checked by hand against the food, the cut and the action in the text.',
+  title: 'Know what to do next, and what done looks like.',
+  body: 'Cook Mode walks you through one shared recipe, one step at a time. Every step has its own picture, so even a first-time cook can see what to do and when it is ready.',
+  helpersLabel: 'On every step',
+  helpers: [
+    'How long it takes, and whether to stay with it or leave it',
+    'A safe inside temperature wherever the recipe needs one',
+    'Each person’s portion, listed in the same recipe',
+  ],
   statLabel: 'steps illustrated',
   screen: 'cook-step',
+  screenNote: 'Step 5 in the app, with the safe temperature for salmon.',
   recipe: 'Teriyaki Salmon Rice Bowls',
-  stepsLabel: 'Step pictures from the recipe',
-  steps: [
+  stagesLabel: 'Three of its eight steps',
+  stages: [
     {
-      file: 'teriyaki-salmon-step-4.webp',
-      alt: 'A whisk stirring a thick, glossy teriyaki glaze in a small pot on the stove.',
-      title: 'Step 4',
-      text: 'Simmer soy sauce, honey, ginger, garlic and cornstarch until the glaze thickens. Set half aside.',
-    },
-    {
+      phase: 'Prepare',
+      step: 'Step 5 of 8',
+      time: '3 min · Stay with it',
       file: 'teriyaki-salmon-step-5.webp',
       alt: 'A pastry brush spreading teriyaki glaze over two raw salmon fillets on a sheet pan next to broccoli.',
-      title: 'Step 5',
-      text: 'Put the salmon and broccoli on a sheet pan and brush the salmon with the glaze from the pot.',
+      text: 'Put the salmon and the broccoli on a sheet pan and brush the salmon with the glaze that is left in the pot. Wash your hands and the brush afterwards.',
     },
     {
+      phase: 'Cook',
+      step: 'Step 6 of 8',
+      time: '12 min · Leave it',
       file: 'teriyaki-salmon-step-6.webp',
       alt: 'A fork flaking a roasted, glazed salmon fillet on the sheet pan with roasted broccoli.',
-      title: 'Step 6',
       text: 'Roast until the salmon flakes easily.',
+      hint: 'Next, a food thermometer checks for 158°F (70°C) in the thickest part.',
     },
     {
-      file: 'teriyaki-salmon-step-7.webp',
-      alt: 'A food thermometer in the thickest part of a glazed salmon fillet, with roasted broccoli on the pan.',
-      title: 'Step 7',
-      text: 'Check that a food thermometer reads 158°F (70°C) in the thickest part of the fish.',
+      phase: 'Serve',
+      step: 'Step 8 of 8',
+      time: '3 min · Stay with it',
+      file: 'teriyaki-salmon-step-8.webp',
+      alt: 'A spoon drizzling teriyaki glaze over a bowl of rice topped with flaked salmon and broccoli, with sesame seeds on the side.',
+      text: 'Divide the rice among bowls, top with the salmon and the broccoli and drizzle with the glaze you set aside and the sesame seeds.',
     },
   ],
 } as const satisfies {
   eyebrow: string
   title: string
   body: string
+  helpersLabel: string
+  helpers: ReadonlyArray<string>
   statLabel: string
   screen: ScreenKey
+  screenNote: string
   recipe: string
-  stepsLabel: string
-  steps: ReadonlyArray<{
+  stagesLabel: string
+  stages: ReadonlyArray<{
+    phase: string
+    step: string
+    time: string
     file: string
     alt: string
-    title: string
     text: string
+    hint?: string
   }>
 }
 
 export const engine = {
-  eyebrow: 'Under the hood',
-  title: 'A real engine, not an AI wrapper.',
-  lead: 'Calories, portions and allergy checks come from plain, tested code. AI will only help you enter things faster, and you confirm everything it suggests.',
-  aiDoesTitle: 'What AI will do',
-  aiDoes: [
-    'Recognize foods in a photo of your fridge or table. You check the names and grams.',
-    'Turn “I ate 150 g of fried potatoes” into foods and portions you confirm.',
-    'Turn a plain request like “something quick, no dairy” into menu filters.',
-    'Write short explanations, always marked as an AI note.',
-  ],
-  aiNeverTitle: 'What AI never does',
-  aiNever: [
-    'Count calories, protein, fat or carbs.',
-    'Decide whether a dish is safe for someone with an allergy.',
-    'Invent recipes on the fly. Every recipe comes from the reviewed catalog.',
-    'Decide access, limits or payments.',
-  ],
-  withoutAi:
-    'Profiles, plans, swaps, shopping and Cook Mode run on the deterministic engine, with or without AI.',
-  flowTitle: 'How a plan is made',
-  flow: [
+  eyebrow: 'Why trust it',
+  title: 'Plain math you can check.',
+  lead: 'Calories, portions and allergy checks come from tested code and a reviewed recipe catalog, not from AI guesses.',
+  points: [
     {
-      title: 'People & rules',
-      body: 'Goals, allergies, never-include foods and ratings.',
+      icon: 'check',
+      title: 'Reviewed recipes only',
+      body: 'Every recipe is checked and published before it can reach a plan. Nothing is made up on the fly.',
     },
     {
-      title: 'Safe recipe pool',
-      body: 'Only published recipes that pass every hard rule.',
+      icon: 'scale',
+      title: 'Nutrition with a source',
+      body: 'Food values come from USDA FoodData Central, and the source is shown with the numbers.',
     },
     {
-      title: 'Portions per person',
-      body: 'One dish sized to each person’s goal.',
-    },
-    { title: 'Menu', body: 'Days and meals, in the menu style you chose.' },
-    { title: 'Shopping list', body: 'Amounts summed by food and form.' },
-    {
-      title: 'Final safety check',
-      body: 'The finished plan is checked against every person’s rules.',
+      icon: 'shield',
+      title: 'Allergy rules, checked twice',
+      body: 'Allergies and never-include foods filter the recipes first. The finished plan is then checked again for every person.',
     },
   ],
-  principles: [
-    'Exact decimal numbers in the database, rounded only for display.',
-    'Food nutrition from USDA FoodData Central, with the source shown.',
-    'Property-based tests check that a person allergic to X never gets X.',
-    'Every recipe is reviewed and published before it can reach a plan.',
-  ],
+  ai: {
+    title: 'Where AI fits',
+    status: 'next',
+    body: 'AI will help you type less: a photo of your fridge, a sentence about what you ate or a request like “something quick, no dairy”. You confirm everything it suggests. It never counts calories or decides what is safe for an allergy.',
+  },
   statsTitle: 'By the numbers',
-} as const
-
-export const comparison = {
-  eyebrow: 'Side by side',
-  title: 'A typical meal planner and KitchenSaver.',
-  caption: 'How KitchenSaver compares with a typical meal planner',
-  typicalLabel: 'Typical meal planner',
-  ourLabel: 'KitchenSaver',
-  rows: [
-    {
-      topic: 'Household',
-      typical: 'Often a plan per person, or grams divided by hand',
-      ours: 'One plan, with a portion for each person',
-      status: 'built',
-    },
-    {
-      topic: 'Allergies',
-      typical: 'Often a filter on recipe tags',
-      ours: 'Hard rules, and unknown makeup counts as a risk',
-      status: 'built',
-    },
-    {
-      topic: 'Changes',
-      typical: 'Often regenerate the whole plan',
-      ours: 'One dish, a day or the whole plan, previewed first',
-      status: 'built',
-    },
-    {
-      topic: 'Shopping',
-      typical: 'Often everything the recipes use',
-      ours: 'Only what is missing, minus what you have at home',
-      status: 'built',
-    },
-    {
-      topic: 'Cooking',
-      typical: 'Often text-only steps',
-      ours: 'A checked picture for every step',
-      status: 'built',
-    },
-    {
-      topic: 'Daily effort',
-      typical: 'Often daily logging and streaks',
-      ours: 'Planned, not eaten. No streaks',
-      status: 'built',
-    },
-    {
-      topic: 'Plans change',
-      typical: 'Often start the plan over',
-      ours: 'Adapt the rest of the day for one person',
-      status: 'next',
-    },
-  ],
 } as const satisfies {
   eyebrow: string
   title: string
-  caption: string
-  typicalLabel: string
-  ourLabel: string
-  rows: ReadonlyArray<{
-    topic: string
-    typical: string
-    ours: string
-    status: FeatureStatus
+  lead: string
+  points: ReadonlyArray<{
+    icon: 'check' | 'scale' | 'shield'
+    title: string
+    body: string
   }>
+  ai: { title: string; status: FeatureStatus; body: string }
+  statsTitle: string
 }
 
 export const progressTeaser = {
@@ -367,27 +308,25 @@ export const progressTeaser = {
 export const privacy = {
   eyebrow: 'Privacy',
   title: 'Your household’s data stays yours.',
-  lead: 'Profiles hold sensitive details like allergies and goals. Here is what protects them today.',
+  lead: 'Profiles hold personal details like allergies and goals. Here is how we look after them today.',
   points: [
     {
-      title: 'Separated by account',
-      body: 'The server checks who owns the data on every request.',
+      icon: 'lock',
+      title: 'Only your household',
+      body: 'Profiles, allergies and goals belong to your account. The server checks who is asking, every single time.',
       status: 'built',
     },
     {
-      title: 'Tested on every route',
-      body: 'Each API route has its own data isolation test. A route without one fails the build.',
+      icon: 'shield',
+      title: 'Tested, not just promised',
+      body: 'Every part of the app that reads your data has a test that keeps other accounts out. New code without one is not accepted.',
       status: 'built',
     },
     {
-      title: 'AI keys stay on the server',
-      body: 'When AI features arrive, provider keys stay on the server and every AI operation has limits and timeouts.',
-      status: 'next',
-    },
-    {
-      title: 'Delete your account',
-      body: 'Account deletion is being built as part of the work before the beta.',
-      status: 'in_progress',
+      icon: 'trash',
+      title: 'Delete it any time',
+      body: 'Delete your account and its sign-in yourself, from the account screen.',
+      status: 'built',
     },
   ],
   link: 'Read the privacy page',
@@ -395,12 +334,17 @@ export const privacy = {
   eyebrow: string
   title: string
   lead: string
-  points: ReadonlyArray<{ title: string; body: string; status: FeatureStatus }>
+  points: ReadonlyArray<{
+    icon: 'lock' | 'shield' | 'trash'
+    title: string
+    body: string
+    status: FeatureStatus
+  }>
   link: string
 }
 
 export const finalCta = {
-  title: 'Your family’s week, planned in minutes.',
+  title: 'Your family’s week, planned together.',
   body: 'Join the waitlist and we will let you know when the closed beta opens.',
 } as const
 

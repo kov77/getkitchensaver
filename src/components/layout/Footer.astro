@@ -36,10 +36,16 @@ const year = new Date().getFullYear()
     ))}
     <div class="site-footer__column site-footer__column--contact">
       <h2>{footer.contactTitle}</h2>
-      <a class="site-footer__mail" href={`mailto:${site.contactEmail}`}>
-        <Icon name="mail" size={18} />
-        <span>{site.contactEmail}</span>
-      </a>
+      <ul>
+        {site.contactLinks.map((link) => (
+          <li>
+            <a class="site-footer__contact" href={link.href} rel="noopener">
+              <Icon name={link.icon} size={18} />
+              <span>{link.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
   <div class="site-footer__legal container">
@@ -132,7 +138,7 @@ const year = new Date().getFullYear()
     text-decoration: underline;
   }
 
-  .site-footer__mail {
+  .site-footer__contact {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
@@ -178,7 +184,7 @@ const year = new Date().getFullYear()
       grid-area: contact;
     }
 
-    .site-footer__mail {
+    .site-footer__contact {
       white-space: nowrap;
     }
 

@@ -1,26 +1,46 @@
 ---
-import PhoneFrame from '~/components/ui/PhoneFrame.astro'
 import CatalogPhoto from '~/components/ui/CatalogPhoto.astro'
+import Icon from '~/components/ui/Icon.astro'
+import PhoneFrame from '~/components/ui/PhoneFrame.astro'
 import { asOfPrefix, facts } from '~/content/facts'
 import { cookMode } from '~/content/home'
 import { formatAsOf } from '~/lib/format'
 
+type Stage = {
+  phase: string
+  step: string
+  time: string
+  file: string
+  alt: string
+  text: string
+  hint?: string
+}
+
 const stat = facts.illustratedSteps
+const stages: ReadonlyArray<Stage> = cookMode.stages
 ---
 
-<section class="cook section" id="cook-mode" aria-labelledby="cook-title">
-  <div class="cook__inner container">
-    <div class="cook__visual" data-reveal>
-      <PhoneFrame
-        class="cook__phone"
-        screen={cookMode.screen}
-        sizes="(min-width: 60rem) 260px, 220px"
-      />
-    </div>
-    <div class="cook__text" data-reveal>
+<section
+  class="cook section section--raised"
+  id="cook-mode"
+  aria-labelledby="cook-title"
+>
+  <div class="cook__grid container">
+    <div class="cook__intro" data-reveal>
       <p class="cook__eyebrow">{cookMode.eyebrow}</p>
       <h2 id="cook-title">{cookMode.title}</h2>
       <p class="cook__body">{cookMode.body}</p>
+      <p class="cook__helpers-title">{cookMode.helpersLabel}</p>
+      <ul class="cook__helpers">
+        {cookMode.helpers.map((helper) => (
+          <li>
+            <span class="cook__check">
+              <Icon name="check" size={16} />
+            </span>
+            {helper}
+          </li>
+        ))}
+      </ul>
       <p class="cook__stat">
         <span class="cook__stat-value">{stat.value}</span>
         <span class="cook__stat-label">
@@ -31,61 +51,68 @@ const stat = facts.illustratedSteps
         </span>
       </p>
     </div>
-  </div>
-  <div class="container">
-    <p class="cook__recipe" id="cook-recipe">
-      <span>{cookMode.stepsLabel}</span>
-      {cookMode.recipe}
-    </p>
-    <ol class="cook__steps" aria-labelledby="cook-recipe">
-      {cookMode.steps.map((step) => (
-        <li class="cook__step" data-reveal>
-          <CatalogPhoto
-            class="cook__step-photo"
-            folder="steps"
-            file={step.file}
-            alt={step.alt}
-            sizes="(min-width: 80rem) 280px, (min-width: 60rem) 22vw, 45vw"
-          />
-          <p class="cook__step-title">{step.title}</p>
-          {step.text && <p class="cook__step-text">{step.text}</p>}
-        </li>
-      ))}
-    </ol>
+    <div class="cook__visual" data-reveal>
+      <PhoneFrame
+        class="cook__phone"
+        screen={cookMode.screen}
+        sizes="(min-width: 60rem) 256px, 224px"
+      />
+      <p class="cook__screen-note">{cookMode.screenNote}</p>
+    </div>
+    <div class="cook__recipe-block">
+      <p class="cook__recipe" id="cook-recipe">
+        <span>{cookMode.stagesLabel}</span>
+        {cookMode.recipe}
+      </p>
+      <ol class="cook__stages" aria-labelledby="cook-recipe" tabindex="0">
+        {stages.map((stage, index) => (
+          <li class="stage" data-reveal>
+            <CatalogPhoto
+              class="stage__photo"
+              folder="steps"
+              file={stage.file}
+              alt={stage.alt}
+              sizes="(min-width: 60rem) 352px, (min-width: 36rem) 272px, 82vw"
+            />
+            <div class="stage__text">
+              <p class="stage__heading">
+                <span class="stage__number" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <span class="stage__phase">{stage.phase}</span>
+                <span class="stage__step">{stage.step}</span>
+              </p>
+              <p class="stage__body">{stage.text}</p>
+              <p class="stage__time">{stage.time}</p>
+              {stage.hint && <p class="stage__hint">{stage.hint}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   </div>
 </section>
 
 <style>
-  .cook__inner {
+  .cook__grid {
     display: grid;
+    grid-template-areas:
+      'intro'
+      'stages'
+      'visual';
     gap: var(--space-7);
-    align-items: center;
   }
 
-  .cook__visual {
+  .cook__intro {
     display: grid;
-    place-items: center;
-    padding: var(--space-6);
-    border-radius: var(--radius-lg);
-    background:
-      radial-gradient(
-        circle at 50% 50%,
-        var(--color-cream-200) 0 45%,
-        transparent 45.5%
-      ),
-      var(--color-cream-300);
-  }
-
-  .cook__visual :global(.cook__phone) {
-    --phone-width: clamp(12rem, 50vw, 16rem);
-  }
-
-  .cook__text {
-    display: grid;
+    grid-area: intro;
+    align-content: start;
     gap: var(--space-4);
   }
 
-  .cook__eyebrow {
+  .cook__eyebrow,
+  .cook__helpers-title,
+  .cook__recipe span {
     color: var(--color-olive-700);
     font-size: var(--text-sm);
     font-weight: 700;
@@ -104,6 +131,36 @@ const stat = facts.illustratedSteps
     font-size: var(--text-lg);
   }
 
+  .cook__helpers-title {
+    margin-top: var(--space-2);
+  }
+
+  .cook__helpers {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .cook__helpers li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    color: var(--text-heading);
+  }
+
+  .cook__check {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.1rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--color-olive-800);
+  }
+
   .cook__stat {
     display: flex;
     flex-wrap: wrap;
@@ -118,7 +175,7 @@ const stat = facts.illustratedSteps
     color: var(--text-heading);
     font-family: var(--font-heading);
     font-variation-settings: var(--font-soft);
-    font-size: var(--text-3xl);
+    font-size: var(--text-2xl);
     font-weight: 700;
     line-height: 1;
     font-variant-numeric: tabular-nums;
@@ -136,10 +193,44 @@ const stat = facts.illustratedSteps
     font-weight: 500;
   }
 
+  .cook__visual {
+    display: grid;
+    grid-area: visual;
+    align-content: start;
+    justify-items: center;
+    gap: var(--space-4);
+    padding: var(--space-6) var(--space-4) var(--space-5);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(
+        circle at 50% 42%,
+        var(--color-cream-200) 0 40%,
+        transparent 40.5%
+      ),
+      var(--color-cream-300);
+  }
+
+  .cook__visual :global(.cook__phone) {
+    --phone-width: 14rem;
+  }
+
+  .cook__screen-note {
+    max-width: 18rem;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+
+  .cook__recipe-block {
+    display: grid;
+    grid-area: stages;
+    align-content: start;
+    gap: var(--space-5);
+  }
+
   .cook__recipe {
     display: grid;
     gap: var(--space-1);
-    margin-top: var(--space-8);
     color: var(--text-heading);
     font-family: var(--font-heading);
     font-variation-settings: var(--font-soft);
@@ -149,61 +240,190 @@ const stat = facts.illustratedSteps
   }
 
   .cook__recipe span {
-    color: var(--color-olive-700);
     font-family: var(--font-text);
-    font-size: var(--text-sm);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
-  .cook__steps {
+  .cook__stages {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
-    margin-top: var(--space-5);
+    gap: var(--space-6);
     padding: 0;
     list-style: none;
   }
 
-  .cook__step {
+  .stage {
     display: grid;
-    gap: var(--space-2);
     align-content: start;
+    align-items: start;
+    gap: var(--space-4);
   }
 
-  .cook__step :global(.cook__step-photo) {
+  .stage :global(.stage__photo) {
     display: block;
     width: 100%;
+    max-width: 30rem;
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: var(--radius-md);
   }
 
-  .cook__step :global(.photo-placeholder__label) {
+  .stage :global(.photo-placeholder__label) {
     display: none;
   }
 
-  .cook__step-title {
-    color: var(--text-heading);
+  .stage__text {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .stage__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .stage__number {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--text-on-brand);
+    font-size: var(--text-sm);
     font-weight: 700;
   }
 
-  .cook__step-text {
+  .stage__phase {
+    color: var(--text-heading);
+    font-family: var(--font-heading);
+    font-variation-settings: var(--font-soft);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .stage__step {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .stage__body {
+    color: var(--text-heading);
+  }
+
+  .stage__time {
     color: var(--text-muted);
     font-size: var(--text-sm);
   }
 
-  @media (min-width: 60rem) {
-    .cook__inner {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: var(--space-8);
+  .stage__hint {
+    color: var(--color-warning);
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 35.99rem) {
+    .cook__stages {
+      display: flex;
+      gap: var(--space-4);
+      margin-inline: calc(var(--container-padding) * -1);
+      padding: var(--space-1) var(--container-padding) var(--space-4);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--container-padding);
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-olive-300) transparent;
     }
 
-    .cook__steps {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+    .cook__stages > li {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+    }
+
+    .cook__stages:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+
+  @media (min-width: 36rem) {
+    .stage {
+      grid-template-columns: 17rem minmax(0, 1fr);
       gap: var(--space-5);
+    }
+
+    .cook__stages {
+      gap: var(--space-5);
+    }
+
+    .stage + .stage {
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--color-cream-300);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .cook__grid {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'intro visual'
+        'stages stages';
+      column-gap: var(--space-7);
+    }
+
+    .cook__visual {
+      padding-inline: var(--space-5);
+    }
+
+    .cook__visual :global(.cook__phone) {
+      --phone-width: 12rem;
+    }
+
+    .cook__screen-note {
+      max-width: 12rem;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .cook__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+      column-gap: var(--space-8);
+    }
+
+    .cook__visual {
+      padding: var(--space-6) var(--space-6) var(--space-5);
+    }
+
+    .cook__visual :global(.cook__phone) {
+      --phone-width: 15rem;
+    }
+
+    .cook__screen-note {
+      max-width: 18rem;
+    }
+
+    .cook__recipe-block {
+      margin-top: var(--space-4);
+    }
+
+    .cook__stages {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+
+    .stage {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    .stage + .stage {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .stage :global(.stage__photo) {
+      max-width: none;
     }
   }
 </style>
