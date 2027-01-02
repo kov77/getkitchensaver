@@ -8,10 +8,11 @@ Source: KitchenSaver catalog step pictures, release of Dec 27, 2026 (`step-pictu
 
 | File                          | Catalog picture                       | Recipe step                         | SHA-256 (first 16) |
 | ----------------------------- | ------------------------------------- | ----------------------------------- | ------------------ |
-| `teriyaki-salmon-step-4.webp` | `stage-teriyaki-salmon-rice-bowls-s4` | Teriyaki Salmon Rice Bowls, step s4 | `ce1e72fbb7739023` |
 | `teriyaki-salmon-step-5.webp` | `stage-teriyaki-salmon-rice-bowls-s5` | Teriyaki Salmon Rice Bowls, step s5 | `6b704b1801328468` |
 | `teriyaki-salmon-step-6.webp` | `teriyaki-salmon-sheet-pan-flake`     | Teriyaki Salmon Rice Bowls, step s6 | `847dcb45013142a7` |
-| `teriyaki-salmon-step-7.webp` | `stage-teriyaki-salmon-rice-bowls-s7` | Teriyaki Salmon Rice Bowls, step s7 | `e32d1b2e731fb9de` |
+| `teriyaki-salmon-step-8.webp` | `teriyaki-salmon-bowl-top`            | Teriyaki Salmon Rice Bowls, step s8 | `113e24b20a229009` |
+
+Step s8 in the app shows a two-panel picture. Only the panel that matches this recipe is used here, taken unchanged from the catalog step pictures batch `KitchenSaver-Cooking-Steps-0055-1061`. The other panel shows a different dish and is a catalog error to fix in the app.
 
 ## Portions (`assets/dishes/teriyaki-salmon-two-portions.webp`)
 

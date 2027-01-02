@@ -195,51 +195,65 @@ export const scenarios = {
 
 export const cookMode = {
   eyebrow: 'Cook Mode',
-  title: 'Cook step by step, with a picture for every step.',
-  body: 'One shared recipe, with each person’s portion listed separately. Every step has its own illustration, and each match was checked by hand against the food, the cut and the action in the text.',
+  title: 'Know what to do next, and what done looks like.',
+  body: 'Cook Mode walks you through one shared recipe, one step at a time. Every step has its own picture, so even a first-time cook can see what to do and when it is ready.',
+  helpersLabel: 'On every step',
+  helpers: [
+    'How long it takes, and whether to stay with it or leave it',
+    'A safe inside temperature wherever the recipe needs one',
+    'Each person’s portion, listed in the same recipe',
+  ],
   statLabel: 'steps illustrated',
   screen: 'cook-step',
+  screenNote: 'Step 5 in the app, with the safe temperature for salmon.',
   recipe: 'Teriyaki Salmon Rice Bowls',
-  stepsLabel: 'Step pictures from the recipe',
-  steps: [
+  stagesLabel: 'Three of its eight steps',
+  stages: [
     {
-      file: 'teriyaki-salmon-step-4.webp',
-      alt: 'A whisk stirring a thick, glossy teriyaki glaze in a small pot on the stove.',
-      title: 'Step 4',
-      text: 'Simmer soy sauce, honey, ginger, garlic and cornstarch until the glaze thickens. Set half aside.',
-    },
-    {
+      phase: 'Prepare',
+      step: 'Step 5 of 8',
+      time: '3 min · Stay with it',
       file: 'teriyaki-salmon-step-5.webp',
       alt: 'A pastry brush spreading teriyaki glaze over two raw salmon fillets on a sheet pan next to broccoli.',
-      title: 'Step 5',
-      text: 'Put the salmon and broccoli on a sheet pan and brush the salmon with the glaze from the pot.',
+      text: 'Put the salmon and the broccoli on a sheet pan and brush the salmon with the glaze that is left in the pot. Wash your hands and the brush afterwards.',
     },
     {
+      phase: 'Cook',
+      step: 'Step 6 of 8',
+      time: '12 min · Leave it',
       file: 'teriyaki-salmon-step-6.webp',
       alt: 'A fork flaking a roasted, glazed salmon fillet on the sheet pan with roasted broccoli.',
-      title: 'Step 6',
       text: 'Roast until the salmon flakes easily.',
+      hint: 'Next, a food thermometer checks for 158°F (70°C) in the thickest part.',
     },
     {
-      file: 'teriyaki-salmon-step-7.webp',
-      alt: 'A food thermometer in the thickest part of a glazed salmon fillet, with roasted broccoli on the pan.',
-      title: 'Step 7',
-      text: 'Check that a food thermometer reads 158°F (70°C) in the thickest part of the fish.',
+      phase: 'Serve',
+      step: 'Step 8 of 8',
+      time: '3 min · Stay with it',
+      file: 'teriyaki-salmon-step-8.webp',
+      alt: 'A spoon drizzling teriyaki glaze over a bowl of rice topped with flaked salmon and broccoli, with sesame seeds on the side.',
+      text: 'Divide the rice among bowls, top with the salmon and the broccoli and drizzle with the glaze you set aside and the sesame seeds.',
     },
   ],
 } as const satisfies {
   eyebrow: string
   title: string
   body: string
+  helpersLabel: string
+  helpers: ReadonlyArray<string>
   statLabel: string
   screen: ScreenKey
+  screenNote: string
   recipe: string
-  stepsLabel: string
-  steps: ReadonlyArray<{
+  stagesLabel: string
+  stages: ReadonlyArray<{
+    phase: string
+    step: string
+    time: string
     file: string
     alt: string
-    title: string
     text: string
+    hint?: string
   }>
 }
 
