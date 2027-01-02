@@ -79,74 +79,84 @@ export const portionExample = {
   screen: 'portions',
 } as const
 
-export type Feature = {
+export type ScenarioCard = {
   id: string
-  eyebrow: string
   title: string
   body: string
   status: FeatureStatus
-  screens: ReadonlyArray<ScreenKey>
-  upcoming?: {
-    title: string
-    options: ReadonlyArray<string>
-    note: string
-  }
+  screen?: ScreenKey
+  crop?: 'top' | 'bottom'
+  upcoming?: { status: FeatureStatus; text: string }
+  options?: { title: string; items: ReadonlyArray<string>; note: string }
 }
 
-export const features = {
-  eyebrow: 'Why KitchenSaver',
-  title: 'Built for real households.',
-  items: [
+export const scenarios = {
+  eyebrow: 'Real life',
+  title: 'Made for the way families really eat.',
+  lead: 'Plans change, tastes differ and there is always something left in the fridge. Here is how KitchenSaver handles the everyday moments, and what is still on the way.',
+  swap: {
+    id: 'changed-your-mind',
+    title: 'Changed your mind?',
+    body: 'Swap one dish, a whole day or the entire plan. Each new dish is shown next to the one it replaces, and nothing changes until you confirm.',
+    status: 'built',
+    switchLabel: 'What to change',
+    options: [
+      {
+        key: 'dish',
+        label: 'One dish',
+        text: 'Open Other dishes to see alternatives that fit. Show other dishes brings more, with no repeats.',
+        screen: 'other-dishes',
+      },
+      {
+        key: 'day',
+        label: 'One day',
+        text: 'Each new dish is listed next to the one it replaces, so you can check the day before you apply it.',
+        screen: 'replace-day',
+      },
+      {
+        key: 'plan',
+        label: 'Whole plan',
+        text: 'Refresh every meal at once. Dishes marked Keep when replacing stay where they are.',
+        screen: 'replace-week',
+      },
+    ],
+    note: 'Portions, calories for the day and the shopping list update right after you confirm.',
+  },
+  cards: [
     {
-      id: 'one-plan',
-      eyebrow: 'Whole household',
-      title: 'Cook once. Serve everyone their portion.',
-      body: 'Many planners make a separate plan per person or leave you dividing grams by hand. KitchenSaver keeps one menu for the table and sizes each portion to that person’s own calorie goal.',
+      id: 'household',
+      title: 'One household. Different needs.',
+      body: 'Each person keeps their own calorie goal, allergies, never-include foods and food ratings. Allergies are strict rules in every plan. Ratings and Favorites only decide what comes first.',
       status: 'built',
-      screens: ['people', 'portions'],
-    },
-    {
-      id: 'safety',
-      eyebrow: 'Safety first',
-      title: 'Keep allergies as hard rules.',
-      body: 'Allergies and never-include foods are strict limits, never traded for variety. If an ingredient’s makeup is unknown, we count it as a risk. Where allergens depend on the brand, you confirm the label.',
-      status: 'built',
-      screens: ['person', 'labels'],
-    },
-    {
-      id: 'tastes',
-      eyebrow: 'Your tastes',
-      title: 'Let preferences guide, not block.',
-      body: 'Rate foods from 1 to 5, save Favorites and mark dishes Not for me. These soft rules decide what the engine picks first, without shrinking the menu the way allergies do.',
-      status: 'built',
-      screens: ['favorites', 'plan-marks'],
+      screen: 'person',
     },
     {
       id: 'shopping',
-      eyebrow: 'Smart shopping',
-      title: 'Shop only for what’s missing.',
-      body: 'One list for the whole plan, sorted like the store. See which dishes need each item, mark what you already have, enter how much is at home and buy only the rest.',
+      title: 'Shopping made simpler.',
+      body: 'One list for the whole plan, sorted by store section. Tap an item to see which meals need it, then mark it bought or leave it out.',
       status: 'built',
-      screens: ['shopping-item', 'have-amount'],
+      screen: 'shopping-item',
     },
     {
-      id: 'calm',
-      eyebrow: 'Calm by design',
-      title: 'Plan ahead. Skip the daily logging.',
-      body: 'A plan counts as planned, not eaten, so there is nothing to tick off after every meal. No streaks and no guilt, just the few screens people actually use.',
+      id: 'use-what-you-have',
+      title: 'Use what you already have.',
+      body: 'Tap I have enough, or enter how much is already at home. Only what is missing stays on the list.',
       status: 'built',
-      screens: ['day-calories'],
+      screen: 'have-amount',
+      crop: 'bottom',
+      upcoming: {
+        status: 'next',
+        text: 'Plans built around what is already in your kitchen.',
+      },
     },
     {
       id: 'plans-changed',
-      eyebrow: 'Life happens',
-      title: 'Adapt the rest of the day.',
-      body: 'Had a snack or dinner out? KitchenSaver will suggest how to adjust the rest of the day. Only the person it affects changes, and only after you confirm.',
+      title: 'Life doesn’t always follow a plan.',
+      body: 'Had lunch out or an extra snack? KitchenSaver will suggest how to adjust the rest of the day, just for that person and only after you confirm.',
       status: 'next',
-      screens: [],
-      upcoming: {
+      options: {
         title: 'When plans change, you choose:',
-        options: [
+        items: [
           'Adjust the remaining portions',
           'Pick from three alternatives',
           'Keep the plan as it is',
@@ -155,46 +165,32 @@ export const features = {
       },
     },
   ],
-} as const satisfies {
-  eyebrow: string
-  title: string
-  items: ReadonlyArray<Feature>
-}
-
-export const planControl = {
-  eyebrow: 'Easy control',
-  title: 'Change anything in two taps.',
-  lead: 'Swap one dish, a whole day or the full plan. You see every change before it happens, and nothing changes until you confirm.',
-  optionsLabel: 'Ways to change a plan',
-  options: [
-    {
-      title: 'One dish',
-      body: 'Other dishes shows suitable alternatives. Show other dishes brings the next ones, with no repeats.',
-      screen: 'other-dishes',
-    },
-    {
-      title: 'One day',
-      body: 'Every swap is listed as one dish instead of another before you apply it.',
-      screen: 'replace-day',
-    },
-    {
-      title: 'The whole plan',
-      body: 'Refresh every meal at once. Dishes marked Keep when replacing stay where they are.',
-      screen: 'replace-week',
-    },
-  ],
-  notes: [
-    'Portions, calories for the day and the shopping list update right after you confirm.',
-    'Plans for 1, 3 or 7 days, with up to 15, 30 or 45 minutes per dish.',
-    'If no recipe fits a meal, the slot stays empty and we explain why. Allergies and never-include items are never relaxed.',
-  ],
+  cook: {
+    title: 'Cook with confidence.',
+    text: 'Every step comes with its own picture.',
+    linkLabel: 'See Cook Mode',
+    href: '#cook-mode',
+  },
 } as const satisfies {
   eyebrow: string
   title: string
   lead: string
-  optionsLabel: string
-  options: ReadonlyArray<{ title: string; body: string; screen: ScreenKey }>
-  notes: ReadonlyArray<string>
+  swap: {
+    id: string
+    title: string
+    body: string
+    status: FeatureStatus
+    switchLabel: string
+    options: ReadonlyArray<{
+      key: string
+      label: string
+      text: string
+      screen: ScreenKey
+    }>
+    note: string
+  }
+  cards: ReadonlyArray<ScenarioCard>
+  cook: { title: string; text: string; linkLabel: string; href: string }
 }
 
 export const cookMode = {
