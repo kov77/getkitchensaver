@@ -9,12 +9,16 @@ type Props = {
   title: string
   lead?: string
   slugs: ReadonlyArray<GuideSlug>
+  divided?: boolean
 }
 
-const { id, eyebrow, title, lead, slugs } = Astro.props
+const { id, eyebrow, title, lead, slugs, divided = false } = Astro.props
 ---
 
-<section class="guide-cards section" aria-labelledby={`${id}-title`}>
+<section
+  class:list={['guide-cards section', { 'guide-cards--divided': divided }]}
+  aria-labelledby={`${id}-title`}
+>
   <div class="container">
     <SectionHeading
       id={`${id}-title`}
@@ -44,6 +48,18 @@ const { id, eyebrow, title, lead, slugs } = Astro.props
 </section>
 
 <style>
+  .guide-cards--divided {
+    padding-top: 0;
+  }
+
+  .guide-cards--divided > .container::before {
+    content: '';
+    display: block;
+    height: 1px;
+    margin-bottom: var(--space-5);
+    background: var(--rule);
+  }
+
   .guide-cards .container {
     display: grid;
     gap: var(--space-6);

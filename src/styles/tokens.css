@@ -58,7 +58,7 @@
   --space-7: 3rem;
   --space-8: 4rem;
   --space-9: 6rem;
-  --space-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --space-section: clamp(4rem, 2.5rem + 4vw, 6rem);
 
   --container-width: 74rem;
   --container-narrow: 46rem;
