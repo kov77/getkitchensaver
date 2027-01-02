@@ -297,70 +297,6 @@ export const engine = {
   statsTitle: string
 }
 
-export const comparison = {
-  eyebrow: 'Side by side',
-  title: 'A typical meal planner and KitchenSaver.',
-  caption: 'How KitchenSaver compares with a typical meal planner',
-  typicalLabel: 'Typical meal planner',
-  ourLabel: 'KitchenSaver',
-  rows: [
-    {
-      topic: 'Household',
-      typical: 'Often a plan per person, or grams divided by hand',
-      ours: 'One plan, with a portion for each person',
-      status: 'built',
-    },
-    {
-      topic: 'Allergies',
-      typical: 'Often a filter on recipe tags',
-      ours: 'Hard rules, and unknown makeup counts as a risk',
-      status: 'built',
-    },
-    {
-      topic: 'Changes',
-      typical: 'Often regenerate the whole plan',
-      ours: 'One dish, a day or the whole plan, previewed first',
-      status: 'built',
-    },
-    {
-      topic: 'Shopping',
-      typical: 'Often everything the recipes use',
-      ours: 'Only what is missing, minus what you have at home',
-      status: 'built',
-    },
-    {
-      topic: 'Cooking',
-      typical: 'Often text-only steps',
-      ours: 'A checked picture for every step',
-      status: 'built',
-    },
-    {
-      topic: 'Daily effort',
-      typical: 'Often daily logging and streaks',
-      ours: 'Planned, not eaten. No streaks',
-      status: 'built',
-    },
-    {
-      topic: 'Plans change',
-      typical: 'Often start the plan over',
-      ours: 'Adapt the rest of the day for one person',
-      status: 'next',
-    },
-  ],
-} as const satisfies {
-  eyebrow: string
-  title: string
-  caption: string
-  typicalLabel: string
-  ourLabel: string
-  rows: ReadonlyArray<{
-    topic: string
-    typical: string
-    ours: string
-    status: FeatureStatus
-  }>
-}
-
 export const progressTeaser = {
   eyebrow: 'Progress',
   title: 'Built in the open.',
@@ -372,27 +308,25 @@ export const progressTeaser = {
 export const privacy = {
   eyebrow: 'Privacy',
   title: 'Your household’s data stays yours.',
-  lead: 'Profiles hold sensitive details like allergies and goals. Here is what protects them today.',
+  lead: 'Profiles hold personal details like allergies and goals. Here is how we look after them today.',
   points: [
     {
-      title: 'Separated by account',
-      body: 'The server checks who owns the data on every request.',
+      icon: 'lock',
+      title: 'Only your household',
+      body: 'Profiles, allergies and goals belong to your account. The server checks who is asking, every single time.',
       status: 'built',
     },
     {
-      title: 'Tested on every route',
-      body: 'Each API route has its own data isolation test. A route without one fails the build.',
+      icon: 'shield',
+      title: 'Tested, not just promised',
+      body: 'Every part of the app that reads your data has a test that keeps other accounts out. New code without one is not accepted.',
       status: 'built',
     },
     {
-      title: 'AI keys stay on the server',
-      body: 'When AI features arrive, provider keys stay on the server and every AI operation has limits and timeouts.',
-      status: 'next',
-    },
-    {
-      title: 'Delete your account',
-      body: 'Account deletion is being built as part of the work before the beta.',
-      status: 'in_progress',
+      icon: 'trash',
+      title: 'Delete it any time',
+      body: 'Delete your account and its sign-in yourself, from the account screen.',
+      status: 'built',
     },
   ],
   link: 'Read the privacy page',
@@ -400,12 +334,17 @@ export const privacy = {
   eyebrow: string
   title: string
   lead: string
-  points: ReadonlyArray<{ title: string; body: string; status: FeatureStatus }>
+  points: ReadonlyArray<{
+    icon: 'lock' | 'shield' | 'trash'
+    title: string
+    body: string
+    status: FeatureStatus
+  }>
   link: string
 }
 
 export const finalCta = {
-  title: 'Your family’s week, planned in minutes.',
+  title: 'Your family’s week, planned together.',
   body: 'Join the waitlist and we will let you know when the closed beta opens.',
 } as const
 
