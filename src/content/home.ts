@@ -258,54 +258,44 @@ export const cookMode = {
 }
 
 export const engine = {
-  eyebrow: 'Under the hood',
-  title: 'A real engine, not an AI wrapper.',
-  lead: 'Calories, portions and allergy checks come from plain, tested code. AI will only help you enter things faster, and you confirm everything it suggests.',
-  aiDoesTitle: 'What AI will do',
-  aiDoes: [
-    'Recognize foods in a photo of your fridge or table. You check the names and grams.',
-    'Turn “I ate 150 g of fried potatoes” into foods and portions you confirm.',
-    'Turn a plain request like “something quick, no dairy” into menu filters.',
-    'Write short explanations, always marked as an AI note.',
-  ],
-  aiNeverTitle: 'What AI never does',
-  aiNever: [
-    'Count calories, protein, fat or carbs.',
-    'Decide whether a dish is safe for someone with an allergy.',
-    'Invent recipes on the fly. Every recipe comes from the reviewed catalog.',
-    'Decide access, limits or payments.',
-  ],
-  withoutAi:
-    'Profiles, plans, swaps, shopping and Cook Mode run on the deterministic engine, with or without AI.',
-  flowTitle: 'How a plan is made',
-  flow: [
+  eyebrow: 'Why trust it',
+  title: 'Plain math you can check.',
+  lead: 'Calories, portions and allergy checks come from tested code and a reviewed recipe catalog, not from AI guesses.',
+  points: [
     {
-      title: 'People & rules',
-      body: 'Goals, allergies, never-include foods and ratings.',
+      icon: 'check',
+      title: 'Reviewed recipes only',
+      body: 'Every recipe is checked and published before it can reach a plan. Nothing is made up on the fly.',
     },
     {
-      title: 'Safe recipe pool',
-      body: 'Only published recipes that pass every hard rule.',
+      icon: 'scale',
+      title: 'Nutrition with a source',
+      body: 'Food values come from USDA FoodData Central, and the source is shown with the numbers.',
     },
     {
-      title: 'Portions per person',
-      body: 'One dish sized to each person’s goal.',
-    },
-    { title: 'Menu', body: 'Days and meals, in the menu style you chose.' },
-    { title: 'Shopping list', body: 'Amounts summed by food and form.' },
-    {
-      title: 'Final safety check',
-      body: 'The finished plan is checked against every person’s rules.',
+      icon: 'shield',
+      title: 'Allergy rules, checked twice',
+      body: 'Allergies and never-include foods filter the recipes first. The finished plan is then checked again for every person.',
     },
   ],
-  principles: [
-    'Exact decimal numbers in the database, rounded only for display.',
-    'Food nutrition from USDA FoodData Central, with the source shown.',
-    'Property-based tests check that a person allergic to X never gets X.',
-    'Every recipe is reviewed and published before it can reach a plan.',
-  ],
+  ai: {
+    title: 'Where AI fits',
+    status: 'next',
+    body: 'AI will help you type less: a photo of your fridge, a sentence about what you ate or a request like “something quick, no dairy”. You confirm everything it suggests. It never counts calories or decides what is safe for an allergy.',
+  },
   statsTitle: 'By the numbers',
-} as const
+} as const satisfies {
+  eyebrow: string
+  title: string
+  lead: string
+  points: ReadonlyArray<{
+    icon: 'check' | 'scale' | 'shield'
+    title: string
+    body: string
+  }>
+  ai: { title: string; status: FeatureStatus; body: string }
+  statsTitle: string
+}
 
 export const comparison = {
   eyebrow: 'Side by side',
